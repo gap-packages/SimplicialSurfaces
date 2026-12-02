@@ -45,6 +45,9 @@ This file describes changes in the SimplicialSurfaces package.
 - Speed up `EdgeAnomalyClasses`, `FaceAnomalyClasses` and hence
   `IsAnomalyFree`/`IsVertexFaithful` on large complexes: the anomaly classes
   are now found by sorting instead of pairwise comparison
+- Fix `ButterflyInsertion` failing with an error when the middle vertex of
+  the path is a boundary vertex and an inner edge of the path ends in a
+  boundary vertex, or both edges are inner (#394)
 - Fix the unit test helper `SIMPLICIAL_TestAssert` breaking on GAP 4.16;
   a failing assertion now reports its file and line and the tests continue
 
