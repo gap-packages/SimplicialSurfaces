@@ -29,6 +29,9 @@ InstallMethod( IsIsoscelesColouredSurface,
     if not IsEdgeColouredSimplicialSurface(colComp) then
 	return false;
     fi;
+    if not IsEdgeTwoColouring(colComp) then
+        return false;
+    fi;
                
     edges := EdgesOfFaces( PolygonalComplex(colComp) );
     colours := List(edges, edg -> List(edg, e -> ColoursOfEdges(colComp)[e]));
