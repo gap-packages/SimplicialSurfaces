@@ -41,6 +41,7 @@ BindGlobal( "SIMPLICIAL_TestAll", function()
     # Wild-coloured surfaces
     __SIMPLICIAL_Test_WildColouredByInvolutions();
     __SIMPLICIAL_Test_CoversWithBoundary();
+    __SIMPLICIAL_Test_IsoscelesColourInvolutions();
 
     # Edge coloured polygonal complex
     __SIMPLICIAL_Test_EdgeColours();
