@@ -112,6 +112,23 @@ BindGlobal( "__SIMPLICIAL_Test_CoversWithBoundary", function()
     SIMPLICIAL_TestAssert( Length(BoundaryEdges(cover[1])) = 36 );
 end);
 
+# The colour involutions of an isosceles-coloured surface are those of
+# its subdivision (leg, base, new), also if a base edge is a boundary edge
+BindGlobal( "__SIMPLICIAL_Test_IsoscelesColourInvolutions", function()
+    local surf, iso, wild;
+
+    for surf in [ Butterfly(), SimplicialStrip(4), SimplicialOpenGeodesic(6),
+            Octahedron() ] do
+        for iso in AllIsoscelesColouredSurfaces(surf) do
+            wild := WildColouredSurfaceOfIsoscelesColouredSurface(iso);
+            SIMPLICIAL_TestAssert( ColourInvolutions(iso) =
+                ColourInvolutions(wild){[2,1,3]} );
+        od;
+    od;
+    iso := AllIsoscelesColouredSurfaces( Butterfly() )[1];
+    SIMPLICIAL_TestAssert( ColourInvolutions(iso)[3] = (1,3)(2,4) );
+end);
+
 BindGlobal( "__SIMPLICIAL_Test_EdgeColours", function()
     local edgesOfColours, coloursOfEdges, colComplex, complex, colIncDigr, digEdges, edge, vertex, edges, faces, coloursOfEdges1, colComplex1, 
 	coloursOfEdges2, colComplex2;

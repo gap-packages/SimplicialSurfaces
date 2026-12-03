@@ -317,12 +317,12 @@ DeclareOperation( "ColouredUmbrellaOfVertexNC", [IsIsoscelesColouredSurface, IsP
 #! the number of faces by subdividing each triangle by an edge through the apex
 #! and the midpoint of the base. It is constructed as follows:
 #!
-#! Let <E>m</E> denote the maximum value of a face-name in <A>isosSurf</A>.
+#! Let <E>k</E> denote the maximum value of a face-name in <A>isosSurf</A>.
 #! A new edge passes from the apex of a face <E>F</E> to the mid point of the
 #! base edge of <E>F</E> and thus each face <E>F</E> of <A>isosSurf</A>
-#! is subdivided into two faces, namely <E> F</E> and <E> m + F</E>.
+#! is subdivided into two faces, namely <E> F</E> and <E> k + F</E>.
 #! We use the convention that <E>F</E> is incident to the smaller vertex
-#! of the base edge and <E>m+F</E> is incident to the larger vertex
+#! of the base edge and <E>k+F</E> is incident to the larger vertex
 #! of the base edge.
 #!
 #! @InsertChunk Example_WildIsosceles 
@@ -339,9 +339,11 @@ DeclareAttribute( "WildColouredSurfaceOfIsoscelesColouredSurface", IsIsoscelesCo
 #! (<Ref Subsect="IsIsoscelesColouredSurface"/>) 
 #! return the colour involutions of the edge-wild-coloured surface
 #! obtained by subdividing each triangle by an edge through the apex
-#! and the midpoint of the base, constructed by 
-#! <A>WildColouredSurfaceOfIsoscelesColouredSurface</A>
-#! (<Ref Subsect="WildColouredSurfaceOfIsoscelesColouredSurface"/>).
+#! and the midpoint of the base. This is the surface returned by
+#! <K>WildColouredSurfaceOfIsoscelesColouredSurface</K>
+#! (<Ref Subsect="WildColouredSurfaceOfIsoscelesColouredSurface"/>), with
+#! the same numbering of the faces, but the involutions are computed
+#! directly from <A>isosSurf</A> without constructing that surface.
 #!
 #! The attribute <K>ColourInvolutions</K>(<A>isosSurf</A>) returns a list
 #! of three involutions. These involutions are the colour involutions of

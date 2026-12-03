@@ -247,6 +247,7 @@ InstallMethod( ColourInvolutions,
                 newperm[ m+facesOfEdge[2] ] := facesOfEdge[2];
             else
                 newperm[ facesOfEdge[1] ] := m+facesOfEdge[1];
+                newperm[ m+facesOfEdge[1] ] := facesOfEdge[1];
             fi;
  
         od;
