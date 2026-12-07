@@ -47,6 +47,9 @@ This file describes changes in the SimplicialSurfaces package.
   are now found by sorting instead of pairwise comparison
 - Fix the unit test helper `SIMPLICIAL_TestAssert` breaking on GAP 4.16;
   a failing assertion now reports its file and line and the tests continue
+- `IsIsoscelesColouredSurface` now requires an edge two-colouring, as
+  documented; it was true for wild-coloured surfaces, for which
+  `ColourInvolutions` then gave an error
 
 ## 0.8 (2026-05-15)
 
