@@ -444,6 +444,51 @@ BindGlobal( "__SIMPLICIAL_Test_SplitEdgePath", function()
 	SIMPLICIAL_TestAssert(split = SplitEdgePathNC( butterfly, cutPath2 ));
 end);
 
+BindGlobal( "__SIMPLICIAL_Test_ButterflyInsertion", function()
+    local check, geo3, geo5, umb, flaps;
+
+    # Insert a butterfly along t and compare with the expected surface,
+    # given by the vertices of its faces. The path of the images of the
+    # edges of t has to have length len.
+    check := function(surf, t, expected, len)
+        local res;
+        res := ButterflyInsertion(surf, t);
+        SIMPLICIAL_TestAssert(IsSimplicialSurface(res[1]));
+        SIMPLICIAL_TestAssert(IsIsomorphic(res[1],
+            SimplicialSurfaceByVerticesInFaces(expected)));
+        SIMPLICIAL_TestAssert(AssociatedPolygonalComplex(res[2]) = res[1]);
+        SIMPLICIAL_TestAssert(Length(EdgesAsList(res[2])) = len);
+    end;
+
+    geo3 := SimplicialOpenGeodesic(3);
+    geo5 := SimplicialOpenGeodesic(5);
+    umb := SimplicialUmbrella(5);
+    # a hexagon with a flap on every other boundary edge
+    flaps := SimplicialSurfaceByVerticesInFaces([ [1,2,7],[2,3,7],[3,4,7],
+        [4,5,7],[5,6,7],[1,6,7],[1,2,8],[3,4,9],[5,6,10] ]);
+
+    # inner middle vertex
+    check(umb, [1,6,3], [ [1,2,6],[2,3,6],[3,4,7],[4,5,7],[1,5,7],
+        [1,6,7],[3,6,7] ], 4);
+    # boundary middle vertex, both edges boundary
+    check(geo3, [2,1,3], [ [1,2,3],[2,3,4],[3,4,5],[1,2,6],[1,3,6] ], 2);
+    # boundary middle vertex, one edge inner with an inner end
+    check(umb, [2,1,6], [ [1,2,6],[2,3,6],[3,4,6],[4,5,6],[5,6,7],
+        [1,2,7],[1,6,7] ], 3);
+    # boundary middle vertex, one edge inner with a boundary end (#394)
+    check(geo3, [1,3,4], [ [1,2,3],[2,3,4],[4,5,6],[1,3,6],[3,4,6] ], 3);
+    check(geo3, [4,3,1], [ [1,2,3],[2,3,4],[4,5,6],[1,3,6],[3,4,6] ], 3);
+    check(geo3, [2,5], [ [1,2,3],[2,3,4],[4,5,6],[1,3,6],[3,4,6] ], 3);
+    check(geo3, VertexEdgePathByVertices(geo3, [1,3,4]),
+        [ [1,2,3],[2,3,4],[4,5,6],[1,3,6],[3,4,6] ], 3);
+    # boundary middle vertex, both edges inner with boundary ends
+    check(geo5, [2,3,4], [ [1,2,8],[2,3,4],[4,5,8],[4,5,6],[5,6,7],
+        [2,3,8],[3,4,8] ], 4);
+    # boundary middle vertex, both edges inner, one end inner
+    check(flaps, [2,1,7], [ [1,2,7],[2,3,7],[3,4,7],[4,5,7],[5,6,7],
+        [6,7,11],[2,8,11],[3,4,9],[5,6,10],[1,2,11],[1,7,11] ], 4);
+end);
+
 BindGlobal( "__SIMPLICIAL_Test_IsolatedConnectedComponents", function()
     local complex;
 
