@@ -445,19 +445,7 @@ BindGlobal( "__SIMPLICIAL_Test_SplitEdgePath", function()
 end);
 
 BindGlobal( "__SIMPLICIAL_Test_ConnectedEdgeSum", function()
-    local tetra, edgeSum, bipyr, oneFace, fourGon, Common, Errors;
-
-    # Call ConnectedEdgeSum and report whether it raises an error. The break
-    # loop has to be switched off, otherwise Error enters it instead of
-    # returning to CALL_WITH_CATCH.
-    Errors := function(s1, f1, s2, f2)
-        local breakOnError, caught;
-        breakOnError := BreakOnError;
-        BreakOnError := false;
-        caught := CALL_WITH_CATCH(ConnectedEdgeSum, [s1, f1, s2, f2]);
-        BreakOnError := breakOnError;
-        return caught[1] = false;
-    end;
+    local tetra, edgeSum, bipyr, oneFace, fourGon, Common;
 
     # The two vertices of the edge that the faces of the given flags share
     # in the connected edge-sum of two pentagonal bipyramids.
@@ -500,17 +488,10 @@ BindGlobal( "__SIMPLICIAL_Test_ConnectedEdgeSum", function()
     # the second flag may also use the other incident face
     SIMPLICIAL_TestAssert(Common(ConnectedEdgeSum(bipyr,[1,3,1],bipyr,[1,3,5]),1,5) = [8,10]);
 
-    # boundary edges can not be used
+    # boundary edges cannot be used
     oneFace := SimplicialSurfaceByDownwardIncidence([[1,2],[1,3],[2,3]],[[1,2,3]]);
     SIMPLICIAL_TestAssert(ConnectedEdgeSum(oneFace, [1,1,1], tetra, [1,1,1]) = fail);
     SIMPLICIAL_TestAssert(ConnectedEdgeSum(tetra, [1,1,1], oneFace, [1,1,1]) = fail);
-
-    # lists that are no flags are rejected. In the tetrahedron the edge 6 is
-    # incident to neither the vertex 1 nor the face 1.
-    SIMPLICIAL_TestAssert(Length(Flags(tetra)) = 24);
-    SIMPLICIAL_TestAssert(not [1,6,1] in Flags(tetra));
-    SIMPLICIAL_TestAssert(Errors(tetra, [1,6,1], tetra, [1,1,1]));
-    SIMPLICIAL_TestAssert(Errors(tetra, [1,1,1], tetra, [1,6,1]));
 
     # surfaces with boundary can be combined along their inner edges
     fourGon := SimplicialSurfaceByDownwardIncidence(

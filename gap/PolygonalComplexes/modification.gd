@@ -1468,7 +1468,7 @@ DeclareOperation( "ConnectedFaceSum", [IsPolygonalComplex, IsList, IsPolygonalCo
 #! Compute the <E>connected edge-sum</E> of two polygonal surfaces.
 #! The connected edge-sum cuts both surfaces along one of their edges and
 #! identifies the two boundaries that are created in this way. The given
-#! edges can't be boundary edges (<Ref Subsect="BoundaryEdges"/>), otherwise
+#! edges cannot be boundary edges (<Ref Subsect="BoundaryEdges"/>), otherwise
 #! <K>fail</K> is returned.
 #!
 #! Since there are four different ways how the two cuts could be identified,
@@ -1499,28 +1499,6 @@ DeclareOperation( "ConnectedFaceSum", [IsPolygonalComplex, IsList, IsPolygonalCo
 #! gap> IsIsomorphic(edgeSum, Octahedron());
 #! false
 #! @EndExampleSession
-#!
-#! The central part of this can be implemented like this:
-#! @BeginLogSession
-#! gap> split1 := SplitEdge( surface1, flag1[2] );
-#! gap> split2 := SplitEdge( surface2, flag2[2] );
-#! gap> edge1 := split1[2][Position(FacesOfEdges(surface1)[flag1[2]], flag1[3])];
-#! gap> edge2 := split2[2][Position(FacesOfEdges(surface2)[flag2[2]], flag2[3])];
-#! gap> other1 := Difference(split1[2], [edge1])[1];
-#! gap> other2 := Difference(split2[2], [edge2])[1];
-#! gap> vertex1 := Difference(VerticesOfEdges(surface1)[flag1[2]], [flag1[1]])[1];
-#! gap> vertex2 := Difference(VerticesOfEdges(surface2)[flag2[2]], [flag2[1]])[1];
-#! gap> disjoint := DisjointUnion( split1[1], split2[1] );
-#! gap> path1 := VertexEdgePath( disjoint[1],
-#! >        [flag1[1], edge1, vertex1, other1, flag1[1]] );
-#! gap> path2 := VertexEdgePath( disjoint[1],
-#! >        [flag2[1], edge2, vertex2, other2, flag2[1]] + disjoint[2] );
-#! gap> edgeSum := JoinVertexEdgePaths( disjoint[1], path1, path2 )[1];
-#! @EndLogSession
-#!
-#! Note that the two boundaries can not be described by their edges alone
-#! (as <K>JoinBoundaries</K> (<Ref Subsect="JoinBoundaries"/>) would do),
-#! since both edges of such a boundary are incident to the same two vertices.
 #!
 #! @Returns a polygonal surface or <K>fail</K>
 #! @Arguments surface1, flag1, surface2, flag2

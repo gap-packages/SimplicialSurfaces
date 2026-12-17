@@ -1912,7 +1912,7 @@ InstallMethod( ConnectedEdgeSum, "for two polygonal surfaces and two flags",
         shift := disjoint[2];
 
         # Both boundaries are closed paths of length two whose edges have the
-        # same incident vertices. Therefore they can not be reconstructed from
+        # same incident vertices. Therefore they cannot be reconstructed from
         # their edges alone (as JoinBoundaries would do) and are given
         # explicitly instead. Starting both of them in the vertex and the face
         # of the corresponding flag identifies the vertices of the flags and
@@ -1924,7 +1924,7 @@ InstallMethod( ConnectedEdgeSum, "for two polygonal surfaces and two flags",
               flag2[1]+shift ] );
 
         # Both joined vertex pairs lie in different connected components of
-        # the disjoint union, so the join can not fail.
+        # the disjoint union, so the join cannot fail.
         join := JoinVertexEdgePathsNC( disjoint[1], path1, path2 );
 
         # Gluing two cut surfaces along their cuts always produces a
