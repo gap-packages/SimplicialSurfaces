@@ -445,13 +445,14 @@ BindGlobal( "__SIMPLICIAL_Test_SplitEdgePath", function()
 end);
 
 BindGlobal( "__SIMPLICIAL_Test_ConnectedEdgeSum", function()
-    local tetra, edgeSum, bipyr, oneFace, fourGon, Common;
+    local tetra, edgeSum, asym, sums, i, j, oneFace, fourGon, Common;
 
-    # The two vertices of the edge that the faces of the given flags share
-    # in the connected edge-sum of two pentagonal bipyramids.
+    # The degrees of the two vertices of the edge that the faces of the given
+    # flags share in the connected edge-sum of two copies of a surface with
+    # twelve faces.
     Common := function(sum, face1, face2)
         local shift, common;
-        shift := Minimum(Difference(Faces(sum), [1..10])) - 1;
+        shift := Minimum(Difference(Faces(sum), [1..12])) - 1;
         common := Intersection(EdgesOfFaces(sum)[face1], EdgesOfFaces(sum)[face2+shift]);
         SIMPLICIAL_TestAssert(Length(common) = 1);
         return SortedList(List(VerticesOfEdges(sum)[common[1]],
@@ -471,22 +472,39 @@ BindGlobal( "__SIMPLICIAL_Test_ConnectedEdgeSum", function()
     SIMPLICIAL_TestAssert(not IsAnomalyFree(edgeSum));
     SIMPLICIAL_TestAssert(not IsIsomorphic(edgeSum, Octahedron()));
 
-    # The faces of the given flags have to become neighbours and the vertices
-    # of the given flags have to be identified. In the pentagonal bipyramid
-    # the edge 3 joins the vertex 1 of degree 4 with the vertex 6 of degree 5.
-    # Therefore the degrees of the vertices of the newly shared edge show
-    # which vertices were identified.
-    bipyr := SimplicialSurfaceByVerticesInFaces(
-        [[1,2,6],[2,3,6],[3,4,6],[4,5,6],[5,1,6],
-         [1,2,7],[2,3,7],[3,4,7],[4,5,7],[5,1,7]]);
-    SIMPLICIAL_TestAssert(VerticesOfEdges(bipyr)[3] = [1,6]);
-    SIMPLICIAL_TestAssert(FacesOfEdges(bipyr)[3] = [1,5]);
-    # vertex 1 with vertex 1 and vertex 6 with vertex 6
-    SIMPLICIAL_TestAssert(Common(ConnectedEdgeSum(bipyr,[1,3,1],bipyr,[1,3,1]),1,1) = [8,10]);
-    # vertex 1 with vertex 6 and vertex 6 with vertex 1
-    SIMPLICIAL_TestAssert(Common(ConnectedEdgeSum(bipyr,[1,3,1],bipyr,[6,3,1]),1,1) = [9,9]);
-    # the second flag may also use the other incident face
-    SIMPLICIAL_TestAssert(Common(ConnectedEdgeSum(bipyr,[1,3,1],bipyr,[1,3,5]),1,5) = [8,10]);
+    # The vertices of the given flags have to be identified and the faces of
+    # the given flags have to become neighbours. In the following surface the
+    # edge 1 joins the vertex 1 of degree 4 with the vertex 4 of degree 5, so
+    # the degrees of the vertices of the newly shared edge show which vertices
+    # were identified. No symmetry of this surface exchanges the two vertices
+    # or the two faces of the edge 1, so the choice of the second flag is
+    # visible in the result. A surface like the pentagonal bipyramid would
+    # hide the choice of the face behind its mirror symmetry.
+    asym := SimplicialSurfaceByVerticesInFaces(
+        [[1,4,6],[1,4,8],[1,6,7],[1,7,8],[2,3,5],[2,3,6],
+         [2,4,5],[2,4,6],[3,5,7],[3,6,7],[4,5,8],[5,7,8]]);
+    SIMPLICIAL_TestAssert(VerticesOfEdges(asym)[1] = [1,4]);
+    SIMPLICIAL_TestAssert(FacesOfEdges(asym)[1] = [1,2]);
+    SIMPLICIAL_TestAssert(FaceDegreeOfVertex(asym,1) = 4);
+    SIMPLICIAL_TestAssert(FaceDegreeOfVertex(asym,4) = 5);
+    # vertex 1 with vertex 1 and vertex 4 with vertex 4, for both faces
+    SIMPLICIAL_TestAssert(Common(ConnectedEdgeSum(asym,[1,1,1],asym,[1,1,1]),1,1) = [8,10]);
+    SIMPLICIAL_TestAssert(Common(ConnectedEdgeSum(asym,[1,1,1],asym,[1,1,2]),1,2) = [8,10]);
+    # vertex 1 with vertex 4 and vertex 4 with vertex 1, for both faces
+    SIMPLICIAL_TestAssert(Common(ConnectedEdgeSum(asym,[1,1,1],asym,[4,1,1]),1,1) = [9,9]);
+    SIMPLICIAL_TestAssert(Common(ConnectedEdgeSum(asym,[1,1,1],asym,[4,1,2]),1,2) = [9,9]);
+    # The vertex and the face of a flag choose independently how the two cuts
+    # are identified, so the four flags along the edge 1 of the second surface
+    # give four non-isomorphic results.
+    sums := List([[1,1,1],[1,1,2],[4,1,1],[4,1,2]],
+        f -> ConnectedEdgeSum(asym,[1,1,1],asym,f));
+    for i in [1..4] do
+        SIMPLICIAL_TestAssert(IsClosedSurface(sums[i]));
+        SIMPLICIAL_TestAssert(EulerCharacteristic(sums[i]) = 2);
+        for j in [i+1..4] do
+            SIMPLICIAL_TestAssert(not IsIsomorphic(sums[i], sums[j]));
+        od;
+    od;
 
     # boundary edges cannot be used
     oneFace := SimplicialSurfaceByDownwardIncidence([[1,2],[1,3],[2,3]],[[1,2,3]]);
