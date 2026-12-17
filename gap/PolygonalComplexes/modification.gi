@@ -1970,44 +1970,6 @@ InstallMethod( ButterflyInsertion,
 
         return JoinVertexEdgePaths(newSurface,path1,butterfly,path2);
 	        
-    elif IsInnerEdge(surface,edges[1]) and IsInnerEdge(surface,edges[2]) then
-
-        newSurface := SplitVertexEdgePath(surface, path1);
-        bound := newSurface[2];
-        Assert(0, Length(bound) = 3,"incorrect path");
-        # and the split surface
-        newSurface := newSurface[1];
-        # the images of the split edges are
-	e := List( bound, x-> List(x,EdgesAsList));
-	v := List( bound, x-> List(x,VerticesAsList));
-	i := First([1..3] , x-> Length(e[x][1])=1 and edges[1] in e[x][2] );
-        Assert(0,i<>fail,"incorrect path");
-	# now e[i] is a single edge, corresponding to first in the path
-	# w is set to the first vertex in the path to be split
-	w := t[1];
-        # find the other vertex of the image of w in the image edge 
-        newverts := [];
-        newverts[1] := OtherVertexOfEdgeNC(newSurface,
-	                v[i][1][Position(v[i][2],w)],e[i][1][1]);
-	newverts[2] :=   v[i][1][Position(v[i][2],w)];
-
-	i := First([1..3] , x-> Length(e[x][1])=2 and edges[1] in e[x][2] );
-
-        newverts[3] := OtherVertexOfEdgeNC(newSurface, newverts[2],
-	                e[i][1][Position(e[i][2],edges[1])] );
-        newverts[4] := OtherVertexOfEdgeNC(newSurface, newverts[3],
-	                e[i][1][Position(e[i][2],edges[2])] );
-			
-	i := First([1..3] , x-> Length(e[x][1])=1 and edges[2] in e[x][2] );
-        newverts[5] := OtherVertexOfEdgeNC(newSurface, newverts[4],
-	                e[i][1][Position(e[i][2],edges[2])] );
-
-        path1 := VertexEdgePathByVertices(newSurface,newverts);
-        path2:=VertexEdgePathByEdges(butterfly,[1,4,3,2]);
-
-        return JoinVertexEdgePaths(newSurface,path1,butterfly,path2);
-
-
     elif not IsInnerEdge(surface,edges[1]) and
         not IsInnerEdge(surface,edges[2]) then
         # the path is a boundary path
@@ -2015,38 +1977,49 @@ InstallMethod( ButterflyInsertion,
         path2:=VertexEdgePathByEdges(butterfly,[1,2]);
         return JoinVertexEdgePaths(surface,path1,butterfly,path2);
     else
-        # one edge is inner
-        if  IsInnerEdge(surface,edges[1]) then
-	        edges := Reversed(edges);
+        # the middle vertex is a boundary vertex and at least one edge
+        # is inner. We cut the inner edges open and split the middle
+        # vertex. Splitting along the vertex-edge path would also split
+        # the end vertices if they are boundary vertices.
+        if not IsInnerEdge(surface,edges[2]) then
+            t := Reversed(t);
+            edges := Reversed(edges);
         fi;
-        # edges[1] is a boundary edge, edges[2] is inner
-        w := CommonVerticesOfEdgesNC(surface,edges[1],edges[2])[1];
-
-        newSurface := SplitVertexEdgePath(surface,
-            VertexEdgePathByEdges(surface,[edges[2]]));
-        bound := newSurface[2];
-        # and the split surface
-        newSurface := newSurface[1];
-        # the images of the split edge are
-        ime := EdgesAsList(bound[1][1]);
-        ime := Union(ime,EdgesAsList(bound[2][1]));
-        # find the correct path of length 3
-        # we start with the vertex of edge[1] which is not w,
-        # which has the same name as in surface
-        newverts := [OtherVertexOfEdgeNC(surface,w,edges[1])];
-        newverts[2]:=OtherVertexOfEdgeNC(newSurface,newverts[1],edges[1]);
-        newverts[3]:=CommonVerticesOfEdgesNC(newSurface,ime[1],ime[2])[1];
-        if newverts[2] in VerticesOfEdge(newSurface,ime[1]) then
-           newverts[4] := OtherVertexOfEdgeNC(newSurface,newverts[3],ime[2]);
+        # now edges[2] is inner
+        newSurface := surface;
+        # the images of the edges
+        ime := [];
+        for i in [1,2] do
+            if IsInnerEdge(surface,edges[i]) then
+                bound := SplitEdgeNC(newSurface,edges[i]);
+                newSurface := bound[1];
+                ime[i] := bound[2];
+            else
+                ime[i] := [edges[i]];
+            fi;
+        od;
+        newSurface := SplitVertexNC(newSurface,t[2])[1];
+        # the image of the middle vertex which lies between the two edges
+        v := List(ime, x -> Union(List(x, e -> VerticesOfEdge(newSurface,e))));
+        w := Intersection(v[1],v[2]);
+        Assert(0, Length(w) = 1, "incorrect path");
+        w := w[1];
+        # the path t[1], w, t[3] followed by the other image of edges[2]
+        newverts := [t[1], w, t[3], OtherVertexOfEdgeNC(newSurface,t[3],
+            First(ime[2], e -> not w in VerticesOfEdge(newSurface,e)))];
+        if Length(ime[1]) = 1 then
+            path2:=VertexEdgePathByEdges(butterfly,[1,2,3]);
         else
-           newverts[4] := OtherVertexOfEdgeNC(newSurface,newverts[3],ime[1]);
+            # both edges are inner, so we also need the other image of
+            # edges[1]
+            newverts := Concatenation([OtherVertexOfEdgeNC(newSurface,t[1],
+                First(ime[1], e -> not w in VerticesOfEdge(newSurface,e)))],
+                newverts);
+            path2:=VertexEdgePathByEdges(butterfly,[1,4,3,2]);
         fi;
-	
+
         path1 := VertexEdgePathByVertices(newSurface,newverts);
-        path2:=VertexEdgePathByEdges(butterfly,[1,2,3]);
-
         return JoinVertexEdgePaths(newSurface,path1,butterfly,path2);
-
     fi;
 end
 );

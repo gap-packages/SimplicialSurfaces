@@ -50,6 +50,30 @@ BindGlobal( "__SIMPLICIAL_Test_WildColouredByInvolutions", function()
 end);
 
 # SixFoldCover and CommonCover for surfaces with boundary
+# An isosceles-coloured surface needs two colours: wild-coloured surfaces
+# (three colours) are not isosceles-coloured
+BindGlobal( "__SIMPLICIAL_Test_IsoscelesNeedsTwoColours", function()
+    local iso, wild;
+
+    iso := AllIsoscelesColouredSurfaces( Octahedron() )[1];
+    SIMPLICIAL_TestAssert( IsIsoscelesColouredSurface(iso) );
+
+    # the subdivision is wild-coloured, its faces have the same sorted
+    # colour lists
+    wild := WildColouredSurfaceOfIsoscelesColouredSurface( iso );
+    SIMPLICIAL_TestAssert( IsWildColouredSurface(wild) );
+    SIMPLICIAL_TestAssert( not IsIsoscelesColouredSurface(wild) );
+    SIMPLICIAL_TestAssert( Length(ColourInvolutions(wild)) = 3 );
+
+    wild := AllWildColouredSurfaces( Octahedron() )[1];
+    SIMPLICIAL_TestAssert( not IsIsoscelesColouredSurface(wild) );
+
+    # a single colour is not an isosceles colouring either
+    SIMPLICIAL_TestAssert( not IsIsoscelesColouredSurface(
+        EdgeColouredPolygonalComplex( Tetrahedron(), [1,1,1,1,1,1] ) ) );
+end);
+
+
 BindGlobal( "__SIMPLICIAL_Test_CoversWithBoundary", function()
     local ls, cover, surf, tri, but, umb, mirror, rotation, e;
 
