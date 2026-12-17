@@ -72,6 +72,19 @@ request. Wait for CI and for a review before merging.
 
 Add an entry under `## Unreleased` in `CHANGES.md`.
 
+Open the body with a summary of two or three sentences: what the change is and
+whether anything needs deciding. A reviewer who reads only that much should
+know whether the pull request concerns them.
+
+Below a `---`, explain it for the reader who wants the detail — what was wrong,
+what the change does, and the reasoning behind any choice that is not obvious
+from the diff. Use headings, and put anything that needs a maintainer's
+decision under a final `## Open questions`. State measurements rather than
+impressions.
+
+The first reviewer sees the title and the body and nothing else, so a body that
+has drifted from the diff is itself a finding.
+
 ## Review
 
 When a pull request is ready, have it reviewed by an agent that did not work on
