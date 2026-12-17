@@ -30,6 +30,9 @@ This file describes changes in the SimplicialSurfaces package.
   involutions: the vertices of the constructed surfaces could not be computed,
   boundary edges were given a local symmetry, and trivial involutions (the
   one-face) caused an error
+- Fix `ColourInvolutions` for isosceles-coloured surfaces with a boundary
+  base edge: the involution of the subdivision edges was `fail`; it now
+  agrees with `WildColouredSurfaceOfIsoscelesColouredSurface`
 - `SixFoldCover` now works for surfaces with boundary: boundary edges lift
   to boundary edges
 - `CommonCover`: an edge of the cover is a boundary edge if one of the
