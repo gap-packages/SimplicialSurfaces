@@ -50,7 +50,6 @@ doc/manual.six: makedoc.g \
 		doc/ExampleImplementations.xml \
 		doc/ExampleApplications.xml \
 		doc/tikz-files/Image_* \
-		doc/TableOfContents.autodoc\
 		doc/tikz-files/TikZHeader.tex
 	cd "$(PKGDIR)" && $(GAP) $(GAP_ARGS) makedoc.g -c 'QUIT;'
 
