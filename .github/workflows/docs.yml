@@ -28,19 +28,12 @@ jobs:
       - uses: gap-actions/setup-gap@v3
         with:
           gap-version: 'devel'
-      - shell: bash
-        run: |
-          # Install packages via PackageManager
-          gap -c 'LoadPackage("PackageManager");
-                    InstallPackage("io");
-                    InstallPackage("profiling");
-                    InstallPackage("grape");
-                    InstallPackage("datastructures");
-                    InstallPackage("orb");
-                    InstallPackage("digraphs");
-                    InstallPackage("https://github.com/gap-packages/AttributeScheduler.git");
-                    InstallPackage("https://github.com/gap-packages/NautyTracesInterface.git");
-                    QUIT;'
+      - uses: gap-actions/install-pkg@v1
+        with:
+          # not in the GAP package distribution
+          packages: |
+            gap-packages/AttributeScheduler@devel
+            gap-packages/NautyTracesInterface@devel
       - uses: gap-actions/build-pkg@v3
       - uses: gap-actions/build-pkg-docs@v2
         with:
