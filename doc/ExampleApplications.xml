@@ -83,7 +83,7 @@ true
 gap&gt; newSurf;
 simplicial surface (17 vertices, 45 edges, and 30 faces)
 </Example>
-        We can already read of the number of vertices, edges, and faces.
+        We can already read off the number of vertices, edges, and faces.
         Some other elementary properties are orientability 
         (<K>IsOrientablComplex</K>, <Ref Subsect="IsOrientable"/>),
         connectivity (<K>IsConnectedComplex</K>, <Ref Subsect="IsConnected"/>),

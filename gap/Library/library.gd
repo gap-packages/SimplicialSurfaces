@@ -102,7 +102,7 @@
 #!
 #! If this is not sufficient, any user can define their own functions
 #! to search for specific surfaces. For example, if one was interested
-#! in all non-orientable simplicial surfaces such that one vertex in
+#! in all non-orientable simplicial surfaces such that one vertex is
 #! incident to every face, we could find them like this:
 #! @BeginExampleSession
 #! gap> HasCentralVertex := function(surface)
@@ -405,7 +405,7 @@ DeclareOperation( "Octahedron", [] );
 
 
 #! @Description
-#! Return a <E>dodecahedron</E> as a polygonal surface. A dodecahedron ist the
+#! Return a <E>dodecahedron</E> as a polygonal surface. A dodecahedron is the
 #! platonic solid with 12 pentagon faces.
 #! 
 #! @InsertChunk Example_Dodecahedron

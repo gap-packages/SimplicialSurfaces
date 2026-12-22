@@ -164,10 +164,10 @@
 #! Note that if <K>IncidenceGraphDigraphs</K>  is used the output is a list,
 #! where the first entry is a digraph and the second a list of vertex colours, with the colours 1...4.
 #! There are isolated vertices of the digraph which correspond to labels of vertices, edges and faces 
-#! that do not exists in the given polygonal complex.
+#! that do not exist in the given polygonal complex.
 #! These are coloured with colour 4 and the other vertices are coloured as described above but increased by one.
 #!
-#! Consider the polygonal complex at the begin of section <Ref Sect="Section_Graphs_Incidence"/>:
+#! Consider the polygonal complex at the beginning of section <Ref Sect="Section_Graphs_Incidence"/>:
 #! @BeginExampleSession
 #! gap> complex := PolygonalComplexByDownwardIncidence(
 #! >        [ , , , , , [2,5], , [2,3], [3,5], [11,5], , [3,7], [7,11] ],
@@ -188,11 +188,11 @@
 #!  [ 24, 28 ], [ 25, 17 ], [ 25, 19 ], [ 25, 20 ], [ 28, 20 ], [ 28, 21 ],
 #!  [ 28, 23 ], [ 28, 24 ] ]
 #! @EndExampleSession
-#! Consider how getting information from a graph given by <K>GRAPE</K> looks like:
+#! Consider what getting information from a graph given by <K>GRAPE</K> looks like:
 #! @BeginLogSession
 #! gap> grape := IncidenceGraphGrape(complex).graph;;
 #! @EndLogSession
-#! Finally, consider how getting information from a graph given by <K>NautyTracesInterface</K> looks like:
+#! Finally, consider what getting information from a graph given by <K>NautyTracesInterface</K> looks like:
 #! @BeginLogSession
 #! gap> nauty:=UnderlyingNautyGraph(IncidenceGraphNauty(complex));;
 #! gap> nautyEdges:=nauty!.edges;
@@ -263,7 +263,7 @@ DeclareAttribute( "ChamberAdjacencyGraph", IsTwistedPolygonalComplex );
 #! 
 #! For some purposes it is useful to work with other associated graphs of
 #! polygonal complexes. In this section the edge graph of a polygonal complex
-#! and the face graph of a polygonal surface is introduced.
+#! and the face graph of a polygonal surface are introduced.
 #! Both of them are implemented for all supported graph packages:
 #! @InsertChunk Graphs_Packages
 #! These graphs are useful if it is not necessary to need all information of the complex.
@@ -313,7 +313,7 @@ DeclareAttribute( "ChamberAdjacencyGraph", IsTwistedPolygonalComplex );
 #! The vertices of the resulting graph are always numbered from 1 to n,
 #! where n is the number of the vertices. That means if the vertex list of <A>surface</A>
 #! is not bounded, the vertices in the graph will have a different number than the vertices of <A>surface</A>.
-#! The same hold for the edges in Nauty.
+#! The same holds for the edges in Nauty.
 #! Since the edges in Digraphs are directed but the edge graph is undirected,
 #! each edge of the edge graph is represented by two directed edges in the <K>Digraphs</K> package.
 #! 
@@ -472,7 +472,7 @@ DeclareAttribute( "AdjacencyMatrixBooleanOfEdgeGraph", IsTwistedPolygonalComplex
 #! The vertices of the resulting graph are always numbered from 1 to n,
 #! where n is the number of the faces. That means if the face list of <A>complex</A>
 #! is not bounded, the vertices in the graph will have a different number than the faces of <A>complex</A>.
-#! The same hold for the edges in Nauty.
+#! The same holds for the edges in Nauty.
 #! Since the edges in Digraphs are directed but the face graph is undirected, 
 #! each edge of the face graph is represented by two directed edges in the <K>Digraphs</K> package. 
 #!

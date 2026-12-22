@@ -166,7 +166,7 @@ DeclareProperty( "IsClosedSurface", IsPolygonalSurface );
 #! a simplex ring.
 #! A simplex ring is a connected simplicial surface where
 #! each face has exactly one inner and two outer edges.
-#! Example for simplex rings can be found in <Ref Subsect="SimplexRingByIsomorphismType"/>
+#! Examples of simplex rings can be found in <Ref Subsect="SimplexRingByIsomorphismType"/>
 #!
 #! @Arguments complex
 #! @Returns true or false
@@ -180,7 +180,7 @@ DeclareProperty( "IsSimplexRing", IsTwistedPolygonalComplex);
 #! A simplex ring is either a triangle or a connected simplicial surface where
 #! exactly two faces have two boundary edges and all other
 #! faces have exactly one inner and two outer edges.
-#! Example for simplex rings can be found in <Ref Subsect="SimplexStringByIsomorphismType"/>.
+#! Examples of simplex rings can be found in <Ref Subsect="SimplexStringByIsomorphismType"/>.
 #!
 #! @Arguments complex
 #! @Returns true or false
@@ -226,7 +226,7 @@ DeclareAttribute( "FaceListOfSimplexString", IsSimplexString);
 #! This function returns true if  <A>disc</A> is an essential disc and false else. A
 #! simplicial surface
 #! <A>disc</A> is called an <E>essential disc</E> if <A>disc</A> is a connected
-#! simplicial surfaces of Euler characteristic 1  and every circular
+#! simplicial surface of Euler characteristic 1  and every circular
 #! vertex-edge path of length 3 bounds a face of <A>disc</A>, and every
 #! boundary vertex has degree at least <A>2</A> and no inner edge joins
 #! two boundary vertices.
@@ -261,7 +261,7 @@ DeclareOperation( "IsEssentialDisc", [IsTwistedPolygonalComplex] );
 #! tetrahedron and performing a finite number of tetrahedral extensions.
 #! So multi-tetrahedral spheres are closed simplicial surfaces with
 #! euler-characteristic 2. 
-#! As example consider the tetrahedron and the double tetrahedron. Up to
+#! As an example consider the tetrahedron and the double tetrahedron. Up to
 #! isomorphism there is exactly one multi-tetrahedral sphere with 4
 #! faces, namely the tetrahedron.
  
@@ -320,7 +320,7 @@ DeclareProperty( "IsMultiTetrahedralSphere", IsTwistedPolygonalComplex );
 #! If <K>complex</K> is not a multi-tetrahedral sphere, the function returns
 #! fail.
 #!
-#! As example, consider the tetrahedron, the double tetrahedron and 
+#! As an example, consider the tetrahedron, the double tetrahedron and 
 #! the multi-tetrahedral sphere which can be obtained by
 #! applying exactly two tetrahedral extensions to the tetrahedron.  
 #! @BeginExampleSession
@@ -353,7 +353,7 @@ DeclareAttribute( "TetrahedralNumber", IsTwistedPolygonalComplex );
 #! So <K>ai</K> is the number of vertices with face degree 3 in <K>X[i]</K>,
 #! if <K>X[k]</K> is isomorphic to the tetrahedron, the number <K>ak</K> is
 #! redefined as 1.
-#! As example, consider the tetrahedron, the double tetrahedron and 
+#! As an example, consider the tetrahedron, the double tetrahedron and 
 #! the multi-tetrahedral sphere which can be obtained by
 #! applying exactly two tetrahedral extensions to the tetrahedron.  
 #! @BeginExampleSession
@@ -378,7 +378,7 @@ DeclareAttribute( "TetrahedralType", IsTwistedPolygonalComplex );
 #! Return the block type of a vertex-faithful simplicial sphere.
 #! The block type is a list of pairs <K>[num,numOfFaces]</K> where <K>num</K> 
 #! counts the building blocks(<Ref Subsect="BuildingBlocks"/>) of
-#! <K>surface</K> whose number of faces match <K>numOfFaces</K>.
+#! <K>surface</K> whose number of faces matches <K>numOfFaces</K>.
 #! Since building blocks only exist for vertex-faithful spheres the function
 #! returns <K>fail</K>, if <K>surface</K> does not satisfy this property.  
 #!
@@ -408,7 +408,7 @@ DeclareAttribute( "BlockType",IsSimplicialSurface);
 #! This section contains properties and invariants that are based on the
 #! degrees of the vertices. We have to distinguish two different definitions
 #! for the degree of a vertex - we can either count the number of incident
-#! edges of the number of incident faces.
+#! edges or the number of incident faces.
 #! These two definitions are distinguished by calling them 
 #! <K>EdgeDegreesOfVertices</K> and <K>FaceDegreesOfVertices</K>.
 #! 
@@ -417,7 +417,7 @@ DeclareAttribute( "BlockType",IsSimplicialSurface);
 #! face counter(<Ref Subsect="CounterOfFaces"/>), butterfly counter(<Ref Subsect="CounterOfButterflies"/>),
 #! umbrella counter(<Ref Subsect="CounterOfUmbrellas"/>) and three face counter(<Ref Subsect="CounterOfThreeFaces"/>).
 #! For a given surface, the counters save information about the vertex, face or edge degrees.
-#! There are different methods to get these information like <A>ListCounter</A>(<Ref Subsect="ListCounter"/>),
+#! There are different methods to get this information like <A>ListCounter</A>(<Ref Subsect="ListCounter"/>),
 #! <A>MultiplicitiesOfCounter</A>(<Ref Subsect="MultiplicitiesOfCounter"/>) and <A>DegreesOfCounter</A>(<Ref Subsect="DegreesOfCounter"/>).
 
 
@@ -990,7 +990,7 @@ DeclareOperation("DegreesOfMultiplicity",[IsCounter, IsPosInt]);
 #!
 #! The faces in a (twisted) polygonal complex are (twisted) polygons. In
 #! particular there can be polygons with different numbers of vertices,
-#! i.e. triangle, quadrangles, and so on.
+#! i.e. triangles, quadrangles, and so on.
 
 #! @BeginGroup IsFaceHomogenous
 #! @Description
@@ -1175,7 +1175,7 @@ DeclareOperation( "IsInnerEdgeNC", [IsTwistedPolygonalComplex, IsPosInt] );
 #! Image omitted in terminal text
 #! </Alt>
 #! The given edge is a turnable edge, if and only if <A>v1</A> is not equal to
-#! <A>v2</A> and there exist no edge whose incident vertices are exactly
+#! <A>v2</A> and there exists no edge whose incident vertices are exactly
 #! <A>v1</A> and <A>v2</A>.
 #! The method <A>IsTurnableEdge</A> checks whether the given edge is a turnable
 #! edge of the given simplicial surface. The NC-version does not check whether
@@ -1218,7 +1218,7 @@ DeclareOperation( "IsTurnableEdgeNC", [IsSimplicialSurface, IsPosInt] );
 #! @BeginGroup BoundaryEdges
 #! @Description
 #! Return the set of all boundary edges of the given twisted polygonal complex.
-#! A <E>boundary edge</E> is an edge that is incident to at maximum one face.
+#! A <E>boundary edge</E> is an edge that is incident to at most one face.
 #!
 #! The method <K>IsBoundaryEdge</K> checks whether the given edge is a 
 #! boundary
@@ -1406,7 +1406,7 @@ DeclareOperation( "IsRamifiedEdgeNC", [IsTwistedPolygonalComplex, IsPosInt] );
 #!
 #! The method <K>IsInnerVertex</K> checks whether the given vertex is an inner
 #! vertex of the given twisted polygonal complex. The NC-version does not check whether
-#! <A>vertex</A> is an vertex of <A>complex</A>.
+#! <A>vertex</A> is a vertex of <A>complex</A>.
 #! 
 #! Consider the five-star from the start of chapter
 #! <Ref Chap="Chapter_Properties"/>:
@@ -1434,7 +1434,7 @@ DeclareOperation( "IsRamifiedEdgeNC", [IsTwistedPolygonalComplex, IsPosInt] );
 #! For the special case of a twisted polygonal surface the inner vertices have an
 #! easier characterisation: a vertex is
 #! an inner vertex if and only if every incident edge is incident to exactly
-#! two faces (that is, if it only incident to inner edges 
+#! two faces (that is, if it is only incident to inner edges 
 #! (<Ref Subsect="InnerEdges"/>)).
 #! 
 #! @Returns a set of positive integers
@@ -1459,7 +1459,7 @@ DeclareOperation( "IsInnerVertexNC", [IsTwistedPolygonalComplex, IsPosInt] );
 #! The method <K>IsBoundaryVertex</K> checks whether the given vertex is a 
 #! boundary
 #! vertex of the given twisted polygonal complex. The NC-version does not check whether
-#! <A>vertex</A> is an vertex of <A>complex</A>.
+#! <A>vertex</A> is a vertex of <A>complex</A>.
 #!
 #! Consider the triforce from the start of section
 #! <Ref Chap="Chapter_Properties"/>:
@@ -1535,7 +1535,7 @@ DeclareOperation( "IsBoundaryVertexNC", [IsTwistedPolygonalComplex, IsPosInt] );
 #! The method <K>IsRamifiedVertex</K> checks whether the given vertex is a
 #! ramified
 #! vertex of the given twisted polygonal complex. The NC-version does not check whether
-#! <A>vertex</A> is an vertex of <A>complex</A>.
+#! <A>vertex</A> is a vertex of <A>complex</A>.
 #!
 #! Consider the triforce from the start of section
 #! <Ref Chap="Chapter_Properties"/>:
@@ -1576,10 +1576,10 @@ DeclareOperation( "IsRamifiedVertexNC", [IsTwistedPolygonalComplex, IsPosInt] );
 #!
 #! A vertex is isolated if and only if it is not incident to any edges of its complex.
 #!
-#! The method <K>IsIsolatedVertex</K> checks whether the given vertex is a
+#! The method <K>IsIsolatedVertex</K> checks whether the given vertex is an
 #! isolated
 #! vertex of the given twisted polygonal complex. The NC-version does not check whether
-#! <A>vertex</A> is an vertex of <A>complex</A>.
+#! <A>vertex</A> is a vertex of <A>complex</A>.
 #!
 #! Consider the following net of a simplicial complex (red vertices are isolated):
 
@@ -1635,7 +1635,7 @@ DeclareOperation( "IsIsolatedVertexNC", [IsTwistedPolygonalComplex, IsPosInt] );
 #! The method <K>IsChaoticVertex</K> checks whether the given vertex is a 
 #! chaotic
 #! vertex of the given twisted polygonal complex. The NC-version does not check whether
-#! <A>vertex</A> is an vertex of <A>complex</A>.
+#! <A>vertex</A> is a vertex of <A>complex</A>.
 #!
 #! As an example, we consider the following triangular complex:
  
@@ -1680,7 +1680,7 @@ DeclareOperation( "IsChaoticVertexNC", [IsTwistedPolygonalComplex, IsPosInt] );
 #! If the method is given a polygonal complex, it returns a pair of two sets of 
 #! faces, which represents a face-2-colouring, if possible. 
 #! A 2-face-colouring of a polygonal complex is a colouring of the faces with exactly
-#! two colours, whereby two neighbouring faces have to be coloured different.
+#! two colours, whereby two neighbouring faces have to be coloured differently.
 #! If no such colouring exists, the method returns <K>fail</K>.
 #! In the case that such a colouring exists,
 #! the first set of the returned pair contains the face with the smallest label.  
@@ -1713,11 +1713,11 @@ DeclareAttribute( "FaceTwoColouring", IsPolygonalComplex );
 #! - Each equivalence class contains either vertices, edges or faces only.
 #! - We can define an incidence relation as follows: Let <K>K</K> and <K>L</K> be two equivalence classes. The class <K>K</K> is incident to the class <K>L</K>
 #!   if and only if there exist <K>k</K> in the class <K>K</K> and <K>l</K> in the class <K>L</K> so that <K>k</K> is incident to <K>l</K> as elements of the given simplicial surface.
-#! - The equivalence classes together with the introduced relation gives rise to a triangulated surface without ramifications.    
+#! - The equivalence classes together with the introduced relation give rise to a triangulated surface without ramifications.    
 #!
-#!  Note, let <K>X</K> be a simplicial surface and <K>Y</K> be a simplicial constructed by an admissible relation on <K>X</K>. Then there exists an epimorphism from <K>X</K>
+#!  Note, let <K>X</K> be a simplicial surface and <K>Y</K> be a simplicial surface constructed by an admissible relation on <K>X</K>. Then there exists an epimorphism from <K>X</K>
 #!  to <K>Y</K>.
-#! This functions focuses on the admissible relations that yield butterfly friendly epimorphisms. Here, an epimorphism from a simplicial surface <K>X</K> to another 
+#! This function focuses on the admissible relations that yield butterfly friendly epimorphisms. Here, an epimorphism from a simplicial surface <K>X</K> to another 
 #! simplicial surface <K>Y</K> is called butterfly friendly, if for each inner 
 #! edge <K>e</K>, the restriction of the epimorphism to the butterfly induced by <K>e</K> is surjective. 
 

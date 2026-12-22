@@ -16,7 +16,7 @@ BindGlobal( "DualPathFamily",
     NewFamily( "DualPathFamily", IsObject, IsDualPath ));
 
 #! @Description
-#! Return the complete path as list in which the entries are alternating
+#! Return the complete path as a list in which the entries are alternating
 #! between the two types.
 #! @Arguments path
 #! @Returns a list of integers
@@ -35,14 +35,14 @@ DeclareOperation( "DualPath", [IsDenseList] );
 
 
 #! @Description
-#! Return the even entries of the <A>dualPath</A> as list.
+#! Return the even entries of the <A>dualPath</A> as a list.
 #! @Arguments dualPath
 #! @Returns a list
 DeclareAttribute( "EvenPart", IsDualPath );
 
 
 #! @Description
-#! Return the odd entries of the <A>dualPath</A> as list.
+#! Return the odd entries of the <A>dualPath</A> as a list.
 #! @Arguments dualPath
 #! @Returns a list
 DeclareAttribute( "OddPart", IsDualPath );

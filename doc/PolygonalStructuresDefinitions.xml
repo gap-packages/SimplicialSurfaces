@@ -35,7 +35,7 @@ Definition <Ref Subsect="Def_PolygonalComplex"/>).
 
 <#GAPDoc Label="PolygonalComplex_Incidence">
 Every vertex is incident to an edge and every edge is incident to a face, 
-i.e. the complex ist face pure.
+i.e. the complex is face pure.
 <#/GAPDoc>
 
 <#GAPDoc Label="PolygonalComplex_Definition">

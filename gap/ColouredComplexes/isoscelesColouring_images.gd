@@ -127,7 +127,7 @@ DrawSurfaceToTikz(wildOct, "Octahedron_WildIsosceles", pr );;
 #! The involutions correspond to a wild coloured surface on twice as many faces.
 #! Note that the first involution encodes the base coloured edges of this wild coloured surface,
 #! the second involution encodes the leg coloured edges and the 
-#! the third involution encodes the edges coloured in a third colour. These edges subdivide
+#! third involution encodes the edges coloured in a third colour. These edges subdivide
 #! the original faces.
 #! @EndChunk
 

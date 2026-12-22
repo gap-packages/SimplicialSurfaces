@@ -9,7 +9,7 @@ To use this package, go into your local installation directory for GAP (often lo
 
     git clone https://github.com/gap-packages/SimplicialSurfaces.git
 
-You also need the `Digraphs` and `AttributeScheduler` package. For installing the `AttributeScheduler` you can use the `PackageManager` or clone the repository:
+You also need the `Digraphs` and `AttributeScheduler` packages. For installing the `AttributeScheduler` you can use the `PackageManager` or clone the repository:
 
     git clone https://github.com/gap-packages/AttributeScheduler
 
@@ -48,7 +48,7 @@ To recompile the images and recompile the manual you have to type
     make recompile-images
 
 The manual will also be regenerated after the images are compiled.
-This requires that the `parallel`, `pdflatex` and `pdftocairo` are available on your system.
+This requires that `parallel`, `pdflatex` and `pdftocairo` are available on your system.
 For linux based ones you can install with
 
     apt install texlive-latex-base texlive-latex-extra texlive-pictures parallel poppler-utils

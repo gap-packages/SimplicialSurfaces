@@ -432,7 +432,7 @@ DeclareAttribute( "LocalSymmetryOfEdgesAsNumbers", IsIsoscelesColouredSurface );
 #! @BeginGroup AllIsoscelesColouredSurfaces
 #! @Description
 #! This method computes all isosceles-coloured surfaces up to isomorphism
-#! based for a given simplicial surface (<Ref Subsect="IsSimplicialSurface"/>).
+#! based on a given simplicial surface (<Ref Subsect="IsSimplicialSurface"/>).
 #! If the optional parameter <A>noIsom</A> is set to false, the method computes all
 #! isosceles-coloured surfaces. This means the returned list contains
 #! isomorphic edge-coloured surfaces. By default, <A>noIsom</A> is true.
@@ -463,7 +463,7 @@ DeclareAttribute("CounterOfVerticesByAngle",IsEdgeColouredSimplicialSurface);
 #!      for every vertex how many faces are incident to that vertex at a given
 #!      angle. In both cases, the angle of a face at a particular vertex is determined by
 #!      the colour of the opposite edge. The function VertexCounterByAngle returns a
-#!      list. The entries of this lists are lists of the form <A>[s,i]</A>, where 
+#!      list. The entries of this list are lists of the form <A>[s,i]</A>, where 
 #!      <A>i</A> is a number counting how often the vertex angle described by the 
 #!      list <A>s</A> is encountered.
 #!      The entry <A>s</A> is itself a list which describes the angles around a vertex by
