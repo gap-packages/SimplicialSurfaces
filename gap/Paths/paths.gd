@@ -703,7 +703,7 @@ DeclareAttribute( "Face", IsPerimeterPath );
 #! from the vertex-edge-path, this will be done.
 #!
 #! The NC-version does not check whether <A>face</A> is a face of
-#! the underlying complex and whether it matches to the given
+#! the underlying complex and whether it matches the given
 #! <A>vePath</A>. It also does not check whether the vertex-edge-path
 #! is closed.
 #!
@@ -847,9 +847,9 @@ DeclareOperation( "EdgeFacePathNC", [IsPolygonalComplex, IsDenseList] );
 #!
 #! The NC-version does not check whether the given <A>edgeList</A> consists
 #! of edges in <A>complex</A> and whether every two adjacent edges are
-#! connected by an face.
+#! connected by a face.
 #!
-#! @Returns a edge-face-path or <K>fail</K>
+#! @Returns an edge-face-path or <K>fail</K>
 #! @Arguments complex, vertexList
 DeclareOperation( "EdgeFacePathByEdges", [IsPolygonalComplex, IsDenseList] );
 #! @Arguments complex, edgeList
@@ -1138,7 +1138,7 @@ DeclareOperation( "ConcatenationOfPaths", [IsTwistedPolygonalComplex, IsEdgeFace
 #! Shift the edge-face-path <A>path</A> such that the given edge is the start edge and the given face is the first face.
 #! The path has to be closed and duplicate-free.
 #! 
-#! This method returns a edge-face-path.
+#! This method returns an edge-face-path.
 #!
 #! For example, consider the following simplicial surface:
 #!  <Alt Only="HTML">
@@ -1299,7 +1299,7 @@ DeclareAttribute( "AllTwoWaistsOfComplex", IsTwistedPolygonalComplex);
 #! Return the set of all waists of length 3 contained in the given
 #! twisted polygonal complex. A waist of length 3 is a closed
 #! vertex-edge-path in <A>complex</A> visiting exactly three edges and
-#! vertices so that all visited edges are inner and there exist no face in
+#! vertices so that all visited edges are inner and there exists no face in
 #! <A>complex</A> that is incident to more than one of the visited edges
 #! (see the beginning of section <Ref Sect="Section_Waists"/>).
 #!
@@ -1623,7 +1623,7 @@ DeclareAttribute( "VertexEdgePathOfGeodesic", IsEdgeFacePath and IsGeodesicPath 
 #!  ( e3, F1, e4, F2, e5, F3, e6, F4, e3 ), 
 #!  ( e9, F8, e12, F7, e11, F6, e10, F5, e9 ) ]
 #! @EndExampleSession
-#! Furthermore, consider an example of an surface with a boundary:
+#! Furthermore, consider an example of a surface with a boundary:
 #!  <Alt Only="HTML">
 #! &lt;br>&lt;img src="./images/_Wrapper_Image_OpenGeodesics-1.svg"> &lt;/img> &lt;br>
 #! </Alt>
@@ -1994,7 +1994,7 @@ DeclareOperation( "ConnectedComponentOfFaceNC", [IsTwistedPolygonalComplex, IsPo
 #! @Description
 #! Check whether the given twisted polygonal complex is strongly connected. 
 #! A twisted polygonal complex is strongly connected if and only if one of
-#! the following equivalent conditions hold:
+#! the following equivalent conditions holds:
 #! * It is still connected after removing an arbitrary vertex. 
 #! * For each pair of faces there is an edge-face-path (compare section 
 #!   <Ref Sect="Section_Access_OrderedVertexAccess"/>) that connects them.
@@ -2182,7 +2182,7 @@ DeclareAttribute( "NumberOfStronglyConnectedComponents", IsTwistedPolygonalCompl
 #! [ [2,12,14,6],,, [6,10,8],,,,, [14,15,10] ]
 #! @EndExampleSession
 #!
-#! If the orientation for one face is given, this defined the orientations
+#! If the orientation for one face is given, this defines the orientations
 #! for the strongly connected component (compare
 #! <Ref Subsect="StronglyConnectedComponents"/>) of this face. The convention
 #! for returning an orientation is as follows:

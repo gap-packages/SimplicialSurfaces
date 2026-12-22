@@ -279,7 +279,7 @@ DrawSurfaceToTikz( cube, "Cube_edgeColouredGlobal", pr );;
 #!     is the colour of the face <A>f</A>. If face <A>f</A> is not in the surface,
 #!     the colour is skipped. It is possible to leave some
 #!     face colours unbound - those will be coloured with the default face colour (a darker
-#!     shape of yellow, the custom colour <E>\\faceColorY</E>).
+#!     shade of yellow, the custom colour <E>\\faceColorY</E>).
 #!
 #!     The colours can be strings that are recognised by &LaTeX;, but they can
 #!     also be one of six pre-defined colours of this package:
@@ -582,7 +582,7 @@ DrawSurfaceToTikz( tetra, "Tetrahedron_edgeLengths", pr);;
 #!   In the case of a triangle, it is not possible to change the angles without 
 #!   specifying the edge lengths, as the angles do not describe a unique triangle.
 #!
-#! We will exemplify this parameter on the example of a rectangle example. 
+#! We will exemplify this parameter on the example of a rectangle. 
 #! In the case of a rectangle, changing the angles does not change the edge lengths.
 #! @BeginLog
 rectangle:=PolygonalSurfaceByVerticesInFaces([[1,2,3,4]]);;
@@ -765,7 +765,7 @@ DrawSurfaceToTikz(doubleSixGon,"DoubleSixGon_edgeDraw",pr);;
 #!  * <E>edgeEndPoint</E>: After drawing this list contains a list for each edge <A>e</A>. 
 #!    For each edge the list stores the end vertices of <A>e</A> for each drawn time.
 #!    Each entry is represented as <A>[v1,v2,index(e)]</A>, with the vertices <A>v1</A> and <A>v2</A> 
-#!    are represented as a list <A>[vi, index(vi)]</A>.
+#!    represented as a list <A>[vi, index(vi)]</A>.
 #!  * <E>faceVertices</E>: After drawing this list contains a list for each face. 
 #!    For each face the list contains in each entry a list of triples, with each entry in the list describing a vertex. 
 #!    The vertices are represented as <A>[v, index(v)]</A>.
@@ -781,7 +781,7 @@ DrawSurfaceToTikz(doubleSixGon,"DoubleSixGon_edgeDraw",pr);;
 #! As we saw in <Ref Sect="Section_Embeddings_DrawTikz"/> it is quite easy to draw the 
 #! net of a ramified polygonal surface into a plane. 
 #! Instead of drawing them in a <E>.tex</E> file we can draw them
-#! in a <E>.svg</E> file and add for example flaps so that it is possible to clue
+#! in a <E>.svg</E> file and add for example flaps so that it is possible to glue
 #! the folding plan together to obtain an embedding in <M>&RR;^3</M>.
 #!
 #! For example, the net of an icosahedron can be drawn like this:
@@ -818,13 +818,13 @@ pr:=DrawComplexToSVG(ico,"Icosahedron_example",pr);;
 #! @BeginChunk DrawComplexToSVG_Flaps
 #! This subsection contains parameters to add flaps to the drawing
 #! of <K>DrawComplexToSVG</K> (<Ref Subsect="DrawComplexToSVG"/>).
-#! There are two different kind of flaps which can be added:
+#! There are two different kinds of flaps which can be added:
 #! * <E>AddFlaps</E>: If this parameter is <K>true</K> (the default is
 #!   <K>false</K>) the generated <E>.svg</E> file will compute flaps with four corners.
 #! * <E>AddFlapTriangle</E>: If this parameter is <K>true</K> (the default is
 #!   <K>false</K>) the generated <E>.svg</E> file will compute flaps which are triangles.
 #!
-#! For example, consider icosahedron at the begin of this section. Here we added
+#! For example, consider the icosahedron at the beginning of this section. Here we added
 #! the flaps with four corners:
 #! @BeginLog
 ico:=Icosahedron();;
@@ -854,7 +854,7 @@ pr:=DrawComplexToSVG(ico,"Icosahedron_FlapTriangle");;
 #! This can be used, for example, to place magnets in the surfaces that 
 #! can be constructed by gluing the folding plan together.
 #!
-#! Consider the icosahedron at the begin of this section where the circle are drawn:
+#! Consider the icosahedron at the beginning of this section where the circles are drawn:
 #! @BeginLog
 ico:=Icosahedron();;
 pr:=rec();;
@@ -871,7 +871,7 @@ pr:=DrawComplexToSVG(ico,"Icosahedron_Circle");;
 #! <K>false</K>) all geodesics are drawn on the surface.
 #! This only works for equilateral triangles otherwise a warning is printed.
 #!
-#! Consider the icosahedron at the begin of this section with equilateral triangle where the geodesics are drawn:
+#! Consider the icosahedron at the beginning of this section with equilateral triangles where the geodesics are drawn:
 #! @BeginLog
 ico:=Icosahedron();;
 pr:=rec();;
@@ -1375,7 +1375,7 @@ DrawFacegraphToTikz( double6Gon, "facegraph_Double6Gon_FaceLabels", pr);;
 #!   regarded as equal. The default is 0.001. Usually it should not be 
 #!   necessary to modify this value.
 #!
-#! We will exemplify the parameter <E>scale</E> on the octahedron to make it more clear how the parameters works:
+#! We will exemplify the parameter <E>scale</E> on the octahedron to make it more clear how the parameter works:
 #! @BeginLog
 oct:=Octahedron();;
 DrawFacegraphToTikz( oct, "facegraph_oct" );;
@@ -1449,7 +1449,7 @@ DrawFacegraphToTikz(tetra, "facegraph_tetrahedron");;
 #!     representing the faces. The coordinates are given in a list
 #!     <A>faceCoordinates2D</A> such that <A>faceCoordinates2D[f]</A> is the
 #!     2D-coordinate of the vertex representing face <A>f</A>. The list of
-#!     bounded positions in <E>faceCoordinates2D</E> has to be equal to the
+#!     bound positions in <E>faceCoordinates2D</E> has to be equal to the
 #!     set of faces of the given surface, otherwise the function returns
 #!     an error.
 #!
@@ -1500,7 +1500,7 @@ DrawConvexFacegraphToTikz(icosahedron,
 #!    interval (0, 1). Choosing the parameter outside the interval results in
 #!    an error. Choosing a number close to 1 modifies the face coordinates such
 #!    that they tend towards the outer ring of the face graph. Choosing a number
-#!    close to 0 modifies the face coordinates such that they tend torwards the
+#!    close to 0 modifies the face coordinates such that they tend towards the
 #!    middle of the face graph. The default spread is set at 0.5.
 #!
 #! We will exemplify this parameter with the icosahedron.
@@ -1572,12 +1572,12 @@ DrawConvexFacegraphToTikz(icosahedron,
 #! It covers the following parameters:
 #! * <E>geodesicsActice</E>: Turn the drawing of the geodesics on or off (by default
 #!   they are turned off). A geodesic of a simplicial surface can be defined as a 
-#!   face-edge-path. This information can be used to draw the geodesic as polygon 
+#!   face-edge-path. This information can be used to draw the geodesic as a polygon 
 #!   so that edges of the polygon and edges of the embedding of the face graph intersect
 #!   if and only if the corresponding edge of the simplicial surface lies on the 
 #!   defining face-edge-path. 
 #! 
-#! We will exemplify these parameter on the example of a octahedron
+#! We will exemplify these parameters on the example of an octahedron
 #! to make it more clear how the parameters work:
 #! @BeginLog
 oct:=Octahedron();

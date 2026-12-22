@@ -85,7 +85,7 @@ DeclareSynonym("IsPolygonalMorphism", IsGeneralPolygonalMorphism and IsTotal and
 #! @Description
 #! Construct a polygonal morphism by three lists. The necessary arguments
 #! are
-#! * <A>sourceComplex</A>: The polygonal complex that become the source
+#! * <A>sourceComplex</A>: The polygonal complex that becomes the source
 #!   of the polygonal morphism.
 #! * <A>rangeComplex</A>: The polygonal complex that becomes the range
 #!   of the polygonal morphism.
@@ -102,7 +102,7 @@ DeclareSynonym("IsPolygonalMorphism", IsGeneralPolygonalMorphism and IsTotal and
 #!   in <A>rangeComplex</A>, representing the image under the polygonal
 #!   morphism.
 #!
-#! As an illustration we define a polygonal morphisms from a 6-umbrella
+#! As an illustration we define a polygonal morphism from a 6-umbrella
 #! to a 3--umbrella.
  
 #!  <Alt Only="HTML">
@@ -167,7 +167,7 @@ DeclareOperation( "PolygonalMorphismByListsNC",
 #! vertices, construct a polygonal morphism extending the vertex map.
 #! The arguments are:
 #! * <A>sourceComplex</A>: The vertex-faithful 
-#!   polygonal complex that become the source
+#!   polygonal complex that becomes the source
 #!   of the polygonal morphism.
 #! * <A>rangeComplex</A>: The vertex-faithful 
 #!   polygonal complex that becomes the range
@@ -278,7 +278,7 @@ DeclareOperation( "PolygonalIdentityMorphism", [IsPolygonalComplex] );
 #!   <Returns>A polygonal morphism</Returns>
 #!   <Description>
 #!     Compose several polygonal morphisms. The method
-#!     <K>CompositionMapping2</K> returns the polygonal morphisms that
+#!     <K>CompositionMapping2</K> returns the polygonal morphism that
 #!     is obtained by first applying <A>map1</A> and then applying
 #!     <A>map2</A>.
 #!
@@ -1150,7 +1150,7 @@ DeclareOperation( "EdgeOfVEFLabelNC", [IsPolygonalComplex, IsPosInt] );
 #! The NC-version does not check whether the given <A>label</A> is valid.
 #! The normal version checks this and returns <K>fail</K> if <A>label</A>
 #! is not valid.
-#! @Returns a positive integer of <K>fail</K>
+#! @Returns a positive integer or <K>fail</K>
 #! @Arguments complex, label
 DeclareOperation( "FaceOfVEFLabel", [IsPolygonalComplex, IsPosInt] );
 #! @Arguments complex, label
@@ -1203,7 +1203,7 @@ DeclareOperation( "FaceOfVEFLabelNC", [IsPolygonalComplex, IsPosInt] );
 #! @Returns a polygonal complex
 #! @Arguments polMap
 DeclareAttribute( "SourceComplex", IsGeneralPolygonalMorphism );
-#! @Returns a polygonal surface of <K>fail</K>
+#! @Returns a polygonal surface or <K>fail</K>
 #! @Arguments polMap
 DeclareAttribute( "SourceSurface", IsGeneralPolygonalMorphism );
 #! @EndGroup

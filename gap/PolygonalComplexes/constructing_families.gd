@@ -14,8 +14,8 @@
 #! @Section Simplex String and Rings
 #! @SectionLabel Strings_Rings
 
-#! This section includes different possibilities to construct simplex string and rings.
-#! A simplex string is a simplicial surface that it is connected and it is a single triangle or
+#! This section includes different possibilities to construct simplex strings and rings.
+#! A simplex string is a simplicial surface that is connected and it is a single triangle or
 #! exactly two of its faces (end faces) have two boundary edges and all other
 #! faces have exactly one inner and two outer edges.
 #! If all vertices of a simplex string have degree at least three, it is called a 
@@ -31,7 +31,7 @@
 #! Simplex strings can be described uniquely by their isomorphism type which is a list
 #! <M>[n_1,...,n_k]</M>. 
 #! The simplex string with isomorphism type <M>[n_1,...,n_k]</M> has <M>n_1+...+n_k</M> faces
-#! and is constructed based on a strip with <M>k</M> faces where the i-th faces is subdivided in <M>n_i</M>
+#! and is constructed based on a strip with <M>k</M> faces where the i-th face is subdivided in <M>n_i</M>
 #! faces, as shown in <Ref Subsect="SimplexRingByIsomorphismType"/>.
 #! 
 #! As an example consider the simplex string with isomorphism type <M>[1,2,3]</M>:
@@ -102,7 +102,7 @@ DeclareOperation( "SimplicialStrip", [ IsPosInt ] );
 #! They can be described uniquely by their isomorphism type which is a list
 #! <M>[n_1,...,n_k]</M>. 
 #! The simplex ring with isomorphism type <M>[n_1,...,n_k]</M> has <M>n_1+...+n_k</M> faces
-#! and is constructed based on a closed geodesic with <M>k</M> faces where the i-th faces is subdivided in <M>n_i</M>
+#! and is constructed based on a closed geodesic with <M>k</M> faces where the i-th face is subdivided in <M>n_i</M>
 #! faces. How the subdivision is defined can be seen in the picture below.
 #! The incidences between vertices and faces can also be observed there.
 #! 
@@ -296,7 +296,7 @@ DeclareOperation("NewGraphsForEdgeInsertionNC", [IsDigraph, IsBool]);
 #! @Section Edge-Face equivalent simplicial surfaces
 #! @SectionLabel Edge_Face_Equivalent
 
-#! This section contains method to compute edge-face equivalent simplicial surfaces.
+#! This section contains methods to compute edge-face equivalent simplicial surfaces.
 #! Two simplicial surfaces are called edge-face equivalent if their face-graphs are isomorphic.
 
 #! @BeginGroup AllSimplicialSurfacesOfDigraph 

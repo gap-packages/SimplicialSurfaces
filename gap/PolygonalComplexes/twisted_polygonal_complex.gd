@@ -130,7 +130,7 @@ DeclareAttribute( "NumberOfChambers", IsTwistedPolygonalComplex );
 #! [ 3, 5, 5, 5, 5, 3, 5, 5, 5, 7, 7, 7, 7, 5 ]
 #! @EndExampleSession
 #! 
-#! @Returns a list of positive integers / a positive integers
+#! @Returns a list of positive integers / a positive integer
 #! @Arguments complex
 DeclareAttribute( "VerticesOfChambers", IsTwistedPolygonalComplex );
 #! @Arguments complex, chamber
@@ -370,7 +370,7 @@ DeclareOperation( "ChambersOfFaceNC", [IsTwistedPolygonalComplex, IsPosInt]);
 #! much more expressive than polygonal complexes. Thus,
 #! chamber manipulation is of paramount importance when
 #! dealing with twisted polygonal complexes. The most important
-#! aspects of chambers is their adjacency, which we illustrate
+#! aspect of chambers is their adjacency, which we illustrate
 #! with the following twisted polygonal complex:
  
 #!  <Alt Only="HTML">
@@ -786,10 +786,10 @@ DeclareAttribute( "TwoAdjacencyRelation", IsTwistedPolygonalComplex);
 #!   bound positions.
 #! * If <A>zeroAdjacency</A> or <A>oneAdjacency</A> are given as
 #!   involutions, the set of chambers is the set of moved points.
-#! * If <A>twoAdjacency</A> is given as involution, the set of
+#! * If <A>twoAdjacency</A> is given as an involution, the set of
 #!   chambers is a superset of the set of moved points.
 #! * If <A>zeroAdjacency</A>, <A>oneAdjacency</A>, or
-#!   <A>twoAdjacency</A> are given as list of lists, they define
+#!   <A>twoAdjacency</A> are given as lists of lists, they define
 #!   a partition of the set of chambers.
 #! The NC-version does not check the consistency of this information.
 #!

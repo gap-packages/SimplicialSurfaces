@@ -41,7 +41,7 @@ colOfEdges := [,2,1,1,2,4,1,4,2];
 #! @EndExample
 #!   The entry at position <A>edge</A> denotes the colour of <A>edge</A>.
 #!   </Item>
-#!   <Item>We can give a edge colour class for each colour (as list).
+#!   <Item>We can give an edge colour class for each colour (as list).
 #! @BeginExample
 colClasses := [ [ 3, 4, 7 ], [ 2, 5, 9 ],, [ 6, 8 ] ];
 #! [ [ 3, 4, 7 ], [ 2, 5, 9 ],, [ 6, 8 ] ]
@@ -74,7 +74,7 @@ Colours(colPyr);
 
  
 #! @BeginChunk Example_TwiceColoured_Pyramid
-#! As illustration we colour the pyramid from the start of section
+#! As an illustration we colour the pyramid from the start of section
 #! <Ref Sect="Section_EdgeColouring_Definition"/> in two different ways and
 #! use both ways of encoding the colouring.
 #! @BeginExample

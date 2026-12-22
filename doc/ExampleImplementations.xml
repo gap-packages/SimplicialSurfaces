@@ -133,7 +133,7 @@ gap&gt; StrongComponent_custom(octa,7) = StronglyConnectedComponentOfFace(octa,7
 true
 </Example>
             To develop this code we first have to find an algorithm to 
-            compute the strongly connected component of an face. We begin with
+            compute the strongly connected component of a face. We begin with
             the starting face (for example 7) and add all faces to the strong
             component that are adjacent to it (so 1, 5 and 6). Then we add
             the neighbours of those faces (and so on). We will end up with all

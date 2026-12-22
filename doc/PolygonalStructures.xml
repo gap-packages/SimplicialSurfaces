@@ -11,7 +11,7 @@
 <Chapter Label="PolygonalStructures"><Heading>Polygonal Structures</Heading>
     This chapter presents the different ways in which surfaces and complexes are used
     in the <K>SimplicialSurfaces</K>-package. More accurately, it presents 
-    structures that are build from vertices, edges and polygons 
+    structures that are built from vertices, edges and polygons 
     (note that these can be much more general than simplicial surfaces). 
     We employ two different models for these structures:
     <Enum>
@@ -28,10 +28,10 @@
             (Section <Ref Sect="PolygonalStructures_twisted"/>). 
             </Item>
     </Enum>
-    <E>Polygonal Complexes</E> are structures that are build from vertices, 
-    edges and polygons, like shown in the following figure (for the precise 
+    <E>Polygonal Complexes</E> are structures that are built from vertices, 
+    edges and polygons, as shown in the following figure (for the precise 
     definition, see Section <Ref Sect="PolygonalStructures_complex"/>). 
-    More formal definition can be found in <Cite Key="Baumeister"/>.
+    A more formal definition can be found in <Cite Key="Baumeister"/>.
 
     <Alt Only="HTML">
     &lt;br>&lt;img src="./images/_Wrapper_Image_ManyExamples-1.svg"> &lt;/img> &lt;br>
@@ -404,7 +404,7 @@
             <Description>
                 Checks whether <A>object</A> (a polygonal complex) is a 
                 polygonal surface. Informally
-                a polygonal surface is a surface (with boundary) that is build
+                a polygonal surface is a surface (with boundary) that is built
                 only from polygons.
                 <Par/>
                 More formally (for more details and examples see Sections
@@ -430,7 +430,7 @@
                 Checks whether <A>object</A> (a polygonal complex) is a 
                 simplicial surface. 
                 Informally a simplicial surface is a surface (with boundary)
-                that is build only from triangles.
+                that is built only from triangles.
                 <Par/>
                 More formally (for more details and examples see Sections
                 <Ref Sect="PolygonalStructures_complex"/> and

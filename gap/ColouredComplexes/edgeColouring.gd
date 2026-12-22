@@ -314,7 +314,7 @@ DeclareOperation( "DrawSurfaceToTikz", [IsEdgeColouredPolygonalComplex and IsNot
 #! Note that if <K>ColourIncidenceGraphDigraphs</K>  is used the output is a list,
 #! where the first entry is a digraph and the second a list of vertex colours, with the colours 1...5.
 #! There are isolated vertices of the digraph which correspond to labels of vertices, edges and faces 
-#! that do not exists in the given polygonal complex.
+#! that do not exist in the given polygonal complex.
 #! These are coloured with colour 5 and the other vertices are coloured as described above but increased by one.
 #! 
 #! As an example consider the coloured Tetrahedron:

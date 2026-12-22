@@ -427,7 +427,7 @@ DeclareOperation( "VerticesOfFaceNC", [IsTwistedPolygonalComplex, IsPosInt]);
 #! @BeginGroup EdgesOfFaces
 #! @Description
 #! The method <K>EdgesOfFace</K>(<A>complex</A>, <A>face</A>) returns the
-#! set of all edges that are incident to <A>faces</A>. The NC-version does
+#! set of all edges that are incident to <A>face</A>. The NC-version does
 #! not check whether the given <A>face</A> is a face of <A>complex</A>.
 #! 
 #! The attribute <K>EdgesOfFaces</K>(<A>complex</A>) collects all of those
@@ -574,7 +574,7 @@ DeclareOperation( "PureSimplicialComplex", [IsSimplicialComplex]);
 #! all vertices and edges incident to the given <A>face</A>.
 #!
 #! Since this condition does not define the path uniquely, we further 
-#! stipulate that perimeter path starts with the smallest vertex and continues
+#! stipulate that the perimeter path starts with the smallest vertex and continues
 #! with the smallest incident edge. For polygonal complexes, this defines
 #! the path uniquely.
 #! 
@@ -759,7 +759,7 @@ DeclareOperation( "PerimeterPathOfFaceNC", [IsPolygonalComplex, IsPosInt] );
 #! <Ref Subsect="UmbrellaPathPartitionsOfVertices"/> return all of
 #! those umbrella-paths.
 #! 
-#! As example consider the following polygonal surface:
+#! As an example consider the following polygonal surface:
  
 #!  <Alt Only="HTML">
 #! &lt;br>&lt;img src='./images/_Wrapper_incidence_geometry-9-1.svg'> &lt;/img> &lt;br>
@@ -830,7 +830,7 @@ DeclareOperation( "UmbrellaPathOfVertexNC", [IsPolygonalComplex, IsPosInt] );
 #! @Description
 #! The method 
 #! <K>UmbrellaPathPartitionOfVertex</K>(<A>ramSurf</A>, <A>vertex</A>) returns
-#! a set of umbrellas-paths around <A>vertex</A> (as defined in Section
+#! a set of umbrella-paths around <A>vertex</A> (as defined in Section
 #! <Ref Sect="Section_Access_OrderedVertexAccess"/>). The edges
 #! and faces incident to <A>vertex</A> are partitioned by these 
 #! umbrella-paths
@@ -866,7 +866,7 @@ DeclareOperation( "UmbrellaPathOfVertexNC", [IsPolygonalComplex, IsPosInt] );
 #! 
 #! The NC-version does not check whether <A>vertex</A> lies in <A>ramSurf</A>.
 #! 
-#! As example consider the following polygonal complex with 
+#! As an example consider the following polygonal complex with 
 #! vertex-ramifications (but no edge-ramifications).
 #!  <Alt Only="HTML">
 #! &lt;br>&lt;img src="./images/_Wrapper_Image_EdgeFacePath_ramified-1.svg"> &lt;/img> &lt;br>

@@ -46,7 +46,7 @@
 
 #! This package offers three different ways to construct a polygonal complex
 #! "from scratch":
-#! * Choose from a few standard example (like platonic solids). This is covered
+#! * Choose from a few standard examples (like platonic solids). This is covered
 #!   in Chapter <Ref Chap="Chapter_Library"/>.
 #! * Define it directly by its incidence structure (this will be the main
 #!   content of this chapter).
@@ -88,7 +88,7 @@
 #! <K>VerticesOfEdges</K> (<Ref Subsect="VerticesOfEdges"/>) 
 #! and <K>EdgesOfFaces</K> (<Ref Subsect="EdgesOfFaces"/>).
 #! From these any polygonal structure from Chapter 
-#! <Ref Chap="PolygonalStructures"/> can be build.
+#! <Ref Chap="PolygonalStructures"/> can be built.
 #!
 #! To use the constructor, we need to describe the two incidence relations:
 #! * incidence between vertices and edges (the argument <A>verticesOfEdges</A>)
@@ -423,7 +423,7 @@ DeclareOperation( "SimplicialSurfaceByDownwardIncidenceNC", [IsList, IsList] );
 #! the attributes <K>EdgesOfVertices</K> (<Ref Subsect="EdgesOfVertices"/>) 
 #! and <K>FacesOfEdges</K> (<Ref Subsect="FacesOfEdges"/>). From these
 #! any polygonal structure from Chapter <Ref Chap="PolygonalStructures"/> can
-#! be build.
+#! be built.
 #!
 #! To use the constructor, we need to describe two incidence relations:
 #! * incidence between edges and vertices (the argument <A>edgesOfVertices</A>)
@@ -497,9 +497,9 @@ DeclareOperation( "SimplicialSurfaceByDownwardIncidenceNC", [IsList, IsList] );
 #! performed by the NC-version.
 #! * Are <A>edgesOfVertices</A> and <A>facesOfEdges</A> lists where the 
 #!   entries are lists of positive integers?
-#! * Does every edge of the resulting polygonal complex has exactly two
+#! * Does every edge of the resulting polygonal complex have exactly two
 #!   incident vertices?
-#! * Does every face of the resulting polygonal complex has at least two
+#! * Does every face of the resulting polygonal complex have at least two
 #!   incident edges?
 #! * Does every bound entry of <A>edgesOfFaces</A> contain at least two 
 #!   elements?
@@ -734,7 +734,7 @@ DeclareOperation( "SimplicialSurfaceByUpwardIncidenceNC", [IsList, IsList] );
 #! vertices and faces (the edge information has to be deduced from that).
 #! Therefore it is assumed that every edge is uniquely identified by its
 #! incident vertices. Apart from this restriction, every polygonal structure
-#! from Chapter <Ref Chap="PolygonalStructures"/> can be build.
+#! from Chapter <Ref Chap="PolygonalStructures"/> can be built.
 #!
 #! Consider the following polygonal surface:
  
@@ -1262,14 +1262,14 @@ DeclareOperation( "SimplicialSurfaceByUmbrellaDescriptor", [IsList] );
 #!  described by <A>umdesc</A> by a renumbering <A>f</A> of the faces, where
 #!  <A>f</A> is a bijection from the faces of the original surface  to
 #!  [1,..,<M>n</M>], where <M>n</M> is the number of faces. This renumbering
-#!  is initialised follows:   <A>f(face) = 1</A>. The neighbours 
+#!  is initialised as follows:   <A>f(face) = 1</A>. The neighbours 
 #!  of <A>face</A> are assigned the numbers 2, 3, ... If the optional 
 #!  argument <A>neighbours</A> is present, it must be a subset of the neighbours
 #!  of <A>face</A>  and <A>f(neighbours[i]) = i+1</A>  and <A>f(F)=infty</A> for
 #!  all other faces <A>F</A>. Next the umbrellas of the original surface 
 #!  are sorted  lexicographically, that is umbrella <A>u</A> is
 #!  less than umbrella <A>v</A> if the image <A>f(u)</A>  is lexicographically 
-#!  less that <A>f(v)</A>  as dihedral sequences. Each step takes the
+#!  less than <A>f(v)</A>  as dihedral sequences. Each step takes the
 #!  lexicographically least umbrella <A>u</A> still containing a face <A>F</A>
 #!  for which <A>f(F)=infty</A> and renumbers each  such face in the umbrella
 #!  consecutively in the order in which they occur in  <A>u</A> with

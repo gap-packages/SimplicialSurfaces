@@ -4,7 +4,7 @@
 #! @ChapterLabel Distances
 
 #! This chapter introduces methods to compute distances between vertices (<Ref Sect="Section_Distances_Vertices"/>) and faces (<Ref Sect="Section_Distances_Faces"/>) of a polygonal complex.
-#! Although the two concepts are very similar to each other, they will be treated in different sections, to make the explanations more readable and do not let the examples become too long.
+#! Although the two concepts are very similar to each other, they will be treated in different sections, to make the explanations more readable and not let the examples become too long.
 #! 
 #! In section <Ref Sect="Section_Distances_Vertices"/>, distances between vertices in a polygonal complex are defined. A definition for distances between faces can be found in section <Ref Sect="Section_Distances_Faces"/>.
 #! 
@@ -239,8 +239,8 @@ DeclareOperation( "NeighbourFacesOfFaceNC", [IsPolygonalComplex, IsPosInt] );
 #! @SectionLabel Restriction_Neighbourhoods
 
 #! This section introduces methods to restrict polygonal complexes to sub-complexes. It contains the following methods: 
-#! + <K>RestrictionToNeighbourhoodOfFaces</K> (<Ref Subsect="RestrictionToNeighbourhoodOfFaces"/>): Given a polygonal complex, a distance, and some faces of the polygonal complex, compute a new polygonal complex, where every face has distance at most given <A>dist</A> to one of the given faces
-#! + <K>RestrictionToNeighbourhoodOfVertices</K> (<Ref Subsect="RestrictionToNeighbourhoodOfVertices"/>): Given a polygonal complex, a distance, and some vertices of the polygonal complex, compute a new polygonal complex, where every vertex has distance at most given <A>dist</A> to one of the given vertices.
+#! + <K>RestrictionToNeighbourhoodOfFaces</K> (<Ref Subsect="RestrictionToNeighbourhoodOfFaces"/>): Given a polygonal complex, a distance, and some faces of the polygonal complex, compute a new polygonal complex, where every face has distance at most the given <A>dist</A> to one of the given faces
+#! + <K>RestrictionToNeighbourhoodOfVertices</K> (<Ref Subsect="RestrictionToNeighbourhoodOfVertices"/>): Given a polygonal complex, a distance, and some vertices of the polygonal complex, compute a new polygonal complex, where every vertex has distance at most the given <A>dist</A> to one of the given vertices.
 #! 
 
 #! @BeginGroup RestrictionToNeighbourhoodOfFaces
@@ -429,7 +429,7 @@ DeclareOperation( "RestrictionToNeighbourhoodOfVerticesNC", [ IsTriangularComple
 #! @SectionLabel Distance_Vertices_Application
 
 
-#! This section contains some application for the method <K>DistanceOfVertices</K> (<Ref Subsect="DistanceOfVertices"/>) on polygonal complexes. In the examples the following polygonal complexes are used:
+#! This section contains some applications for the method <K>DistanceOfVertices</K> (<Ref Subsect="DistanceOfVertices"/>) on polygonal complexes. In the examples the following polygonal complexes are used:
 
 #! @ExampleSession
 #! gap> bat:=SimplicialSurfaceByDownwardIncidence([[1,2],[1,3],[2,3],[2,4],[3,4],

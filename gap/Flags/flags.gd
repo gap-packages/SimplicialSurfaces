@@ -4,7 +4,7 @@
 #! @ChapterLabel Flags
 #! 
 #! This chapter is concerned with the <E>flags</E> of a polygonal complex. 
-#! A flag is a triple <M>(V,E,F)</M> of vertex <M>V</M>, an edge <M>E</M>,
+#! A flag is a triple <M>(V,E,F)</M> of a vertex <M>V</M>, an edge <M>E</M>,
 #! and a face <M>F</M> that are incident to each other. They can be computed
 #! with the command <K>Flags</K> (<Ref Subsect="Flags"/>).
 #! The chambers (<Ref Sect="Section_AccessTwisted_Adjacency"/>) for a polygonal complex are equivalent
@@ -18,7 +18,7 @@
 #! (<Ref Subsect="DressInvolutions"/>)
 #! of a polygonal complex without edge ramifications.
 #!
-#! In Section <Ref Sect="Section_Flags_FlagComplex"/> defines a triangular
+#! Section <Ref Sect="Section_Flags_FlagComplex"/> defines a triangular
 #! complex whose faces are given by the flags and describes some special
 #! functionality for these kinds of complexes.
 #!
@@ -310,7 +310,7 @@ DeclareAttribute( "OneFlags", IsPolygonalComplex );
 #!         face <M>X</M> such that <M>[v,e,X]</M> is also a flag.</Item>
 #! </Enum>
 #! Each of these observations divides the flags into partitions of at most
-#! two elements. Therefore it possible to define involutions that swap these
+#! two elements. Therefore it is possible to define involutions that swap these
 #! elements. They are called <E>Dress involutions</E>.
 #!
 #! To represent them in &GAP; the flags have to be encoded as positive 
@@ -458,7 +458,7 @@ DeclareOperation("FlagSurface", [IsTwistedPolygonalSurface]);
 #!
 #! This will also return <K>true</K> if the original complex would just be a <E>twisted</E> complex.
 #!
-#! The additional property check if the underlying polygonal complex
+#! The additional property checks if the underlying polygonal complex
 #! is a polygonal surface.
 #!
 #! For example, consider the complex from the start of this section (<Ref Sect="Section_Flags_FlagComplex"/>).

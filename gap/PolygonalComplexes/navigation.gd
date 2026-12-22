@@ -882,7 +882,7 @@ DeclareOperation("NeighbourFacesByEdgeNC",
 #! fulfills property <A>prop1</A> and <M>v_2</M> fulfills property
 #! <A>prop2</A>.
 #! 
-#! The two properties can be given as list [<A>prop1</A>, <A>prop2</A>] as 
+#! The two properties can be given as a list [<A>prop1</A>, <A>prop2</A>] as 
 #! well.
 #!
 #! A property can be given in two ways (otherwise an error will be thrown);
@@ -982,7 +982,7 @@ DeclareOperation("AdjacentVerticesWithProperty",
 #! returns the set of all edges such that one of the incident vertices in the
 #! edge fulfills <A>prop1</A> and the other fulfills property <A>prop2</A>.
 #!
-#! The two properties can be given as list [<A>prop1</A>, <A>prop2</A>] as 
+#! The two properties can be given as a list [<A>prop1</A>, <A>prop2</A>] as 
 #! well.
 #!
 #! 
@@ -1221,11 +1221,11 @@ DeclareOperation("FacesWithEdgeProperty", [IsTwistedPolygonalComplex, IsFunction
 #! @Description
 #! The method <K>CommonVerticesOfEdges</K>(<A>complex</A>, <A>edge1</A>, <A>edge2</A>) returns the
 #! set of all vertices that are incident to <A>edge1</A> and <A>edge2</A>. The NC-version does
-#! not check whether the given <A>edge1</A> and <A>edge2</A> is an edge of <A>complex</A>.
+#! not check whether the given <A>edge1</A> and <A>edge2</A> are edges of <A>complex</A>.
 #! 
 #! The method <K>CommonVerticesOfEdges</K>(<A>complex</A>, <A>edgeList</A>) returns the
 #! set of all vertices that are incident to all the edges in <A>edgeList</A>. The NC-version does
-#! not check whether the given edges in <A>edgeList</A> are an edge of <A>complex</A>.
+#! not check whether the given edges in <A>edgeList</A> are edges of <A>complex</A>.
 #! 
 #! As an example consider the polygonal complex from the start of chapter
 #! <Ref Chap="Chapter_Navigation"/>:
@@ -1264,11 +1264,11 @@ DeclareOperation( "CommonVerticesOfEdgesNC", [IsTwistedPolygonalComplex, IsList]
 #! @Description
 #! The method <K>CommonEdgesOfFaces</K>(<A>complex</A>, <A>face1</A>, <A>face2</A>) returns the
 #! set of all edges that are incident to <A>face1</A> and <A>face2</A>. The NC-version does
-#! not check whether the given <A>face1</A> and <A>face2</A> is a face of <A>complex</A>.
+#! not check whether the given <A>face1</A> and <A>face2</A> are faces of <A>complex</A>.
 #! 
 #! The method <K>CommonEdgesOfFaces</K>(<A>complex</A>, <A>faceList</A>) returns the
 #! set of all edges that are incident to all the faces in <A>faceList</A>. The NC-version does
-#! not check whether the given faces in <A>faceList</A> are a face of <A>complex</A>.
+#! not check whether the given faces in <A>faceList</A> are faces of <A>complex</A>.
 #! 
 #! As an example consider the polygonal complex from the start of chapter
 #! <Ref Chap="Chapter_Navigation"/>:
@@ -1303,11 +1303,11 @@ DeclareOperation( "CommonEdgesOfFacesNC", [IsTwistedPolygonalComplex, IsList]);
 #! @Description
 #! The method <K>CommonVerticesOfFaces</K>(<A>complex</A>, <A>face1</A>, <A>face2</A>) returns the
 #! set of all vertices that are incident to <A>face1</A> and <A>face2</A>. The NC-version does
-#! not check whether the given <A>face1</A> and <A>face2</A> is a face of <A>complex</A>.
+#! not check whether the given <A>face1</A> and <A>face2</A> are faces of <A>complex</A>.
 #! 
 #! The method <K>CommonEdgesOfFaces</K>(<A>complex</A>, <A>faceList</A>) returns the
 #! set of all vertices that are incident to all the faces in <A>faceList</A>. The NC-version does
-#! not check whether the given faces in <A>faceList</A> are a face of <A>complex</A>.
+#! not check whether the given faces in <A>faceList</A> are faces of <A>complex</A>.
 #! 
 #! As an example consider the polygonal complex from the start of chapter
 #! <Ref Chap="Chapter_Navigation"/>:
@@ -1344,11 +1344,11 @@ DeclareOperation( "CommonVerticesOfFacesNC", [IsTwistedPolygonalComplex, IsList]
 #! @Description
 #! The method <K>CommonEdgesOfVertices</K>(<A>complex</A>, <A>vertex1</A>, <A>vertex2</A>) returns the
 #! set of all edges that are incident to <A>vertex1</A> and <A>vertex2</A>. The NC-version does
-#! not check whether the given <A>vertex1</A> and <A>vertex2</A> is a vertex of <A>complex</A>.
+#! not check whether the given <A>vertex1</A> and <A>vertex2</A> are vertices of <A>complex</A>.
 #! 
 #! The method <K>CommonEdgesOfVertices</K>(<A>complex</A>, <A>vertexList</A>) returns the
 #! set of all edges that are incident to all the vertices in <A>vertexList</A>. The NC-version does
-#! not check whether the given vertices in <A>vertexList</A> are a vertex of <A>complex</A>.
+#! not check whether the given vertices in <A>vertexList</A> are vertices of <A>complex</A>.
 #! 
 #! As an example consider the polygonal complex from the start of chapter
 #! <Ref Chap="Chapter_Navigation"/>:
@@ -1383,11 +1383,11 @@ DeclareOperation( "CommonEdgesOfVerticesNC", [IsTwistedPolygonalComplex, IsList]
 #! @Description
 #! The method <K>CommonFacesOfEdges</K>(<A>complex</A>, <A>edge1</A>, <A>edge2</A>) returns the
 #! set of all faces that are incident to <A>edge1</A> and <A>edge2</A>. The NC-version does
-#! not check whether the given <A>edge1</A> and <A>edge2</A> is an edge of <A>complex</A>.
+#! not check whether the given <A>edge1</A> and <A>edge2</A> are edges of <A>complex</A>.
 #! 
 #! The method <K>CommonFacesOfEdges</K>(<A>complex</A>, <A>edgeList</A>) returns the
 #! set of all faces that are incident to all the edges in <A>edgeList</A>. The NC-version does
-#! not check whether the given edges in <A>edgeList</A> are an edge of <A>complex</A>.
+#! not check whether the given edges in <A>edgeList</A> are edges of <A>complex</A>.
 #! 
 #! As an example consider the polygonal complex from the start of chapter
 #! <Ref Chap="Chapter_Navigation"/>:
@@ -1424,11 +1424,11 @@ DeclareOperation( "CommonFacesOfEdgesNC", [IsTwistedPolygonalComplex, IsList]);
 #! @Description
 #! The method <K>CommonFacesOfVertices</K>(<A>complex</A>, <A>vertex1</A>, <A>vertex2</A>) returns the
 #! set of all faces that are incident to <A>vertex1</A> and <A>vertex2</A>. The NC-version does
-#! not check whether the given <A>vertex1</A> and <A>vertex2</A> is a vertex of <A>complex</A>.
+#! not check whether the given <A>vertex1</A> and <A>vertex2</A> are vertices of <A>complex</A>.
 #! 
 #! The method <K>CommonFacesOfVertices</K>(<A>complex</A>, <A>vertexList</A>) returns the
 #! set of all faces that are incident to all the vertices in <A>vertexList</A>. The NC-version does
-#! not check whether the given vertices in <A>vertexList</A> are a vertex of <A>complex</A>.
+#! not check whether the given vertices in <A>vertexList</A> are vertices of <A>complex</A>.
 #! 
 #! As an example consider the polygonal complex from the start of chapter
 #! <Ref Chap="Chapter_Navigation"/>:

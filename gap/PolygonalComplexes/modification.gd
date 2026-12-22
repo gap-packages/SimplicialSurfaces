@@ -190,7 +190,7 @@
 #! changed. Otherwise the old edge label is no longer used and will be
 #! replaced by the appropriate number of new labels. The new labels can be
 #! defined by the optional argument <A>newEdgeLabels</A>.
-#! Let <A>numFaces</A> be the number of incident faces from <A>edge</A>, i.e. the number of new edges.
+#! Let <A>numFaces</A> be the number of incident faces of <A>edge</A>, i.e. the number of new edges.
 #! By default, the list <A>newEdgeLabels</A> is the list <A>[1..numFaces]</A>,
 #! which is shifted by the maximal edge label in each entry.
 #!
@@ -371,7 +371,7 @@ DeclareOperation( "SplitVertexNC", [IsPolygonalComplex, IsPosInt, IsList] );
 #! gap> NumberOfConnectedComponents(split[1]);
 #! 4
 #! @EndExampleSession
-#! The second output shows in which two path the original path was split.
+#! The second output shows in which two paths the original path was split.
 #!  <Alt Only="HTML">
 #! &lt;img src="./images/_Wrapper_Image_SplittedVertexEdgePath-1.svg"> &lt;/img>
 #! </Alt>
@@ -811,7 +811,7 @@ DeclareOperation( "DisjointUnion", [IsPolygonalComplex, IsPolygonalComplex, IsIn
 #! <Alt Only = "Text">
 #! Image omitted in terminal text
             #! </Alt>
-#! After this vertex join the edges 13 and 14 can be join to a new edge with label 1.
+#! After this vertex join the edges 13 and 14 can be joined to a new edge with label 1.
 #! @BeginExampleSession
 #! gap> edgeJoin:=JoinEdges(vertJoin[1],13,14,1);;
 #! gap> edgeJoin[2];
@@ -887,7 +887,7 @@ DeclareOperation( "DisjointUnion", [IsPolygonalComplex, IsPolygonalComplex, IsIn
 #!      polygonal complex <A>complex</A> into one. This will return
 #!      <K>fail</K> if the vertices are incident to a common face.
 #!
-#!      The optional argument <A>newVertexLabel</A> allows to set the
+#!      The optional argument <A>newVertexLabel</A> allows one to set the
 #!      label of the new vertex. By default, <A>newVertexLabel</A> is one 
 #!      higher than the maximal vertex label unless the vertices to be joined 
 #!      are equal or the length of <A>vertexList</A> is one. In these cases
@@ -1317,7 +1317,7 @@ DeclareOperation("JoinVertexEdgePathsNC",
 #! @BeginGroup JoinBoundary
 #! @Description
 #! This method takes a boundary vertex <A>v</A> and joins the vertex-edge-path of the 
-#! boundary where <A>v</A> lies on if the path has even length. 
+#! boundary where <A>v</A> lies if the path has even length. 
 #! This means, the method splits the vertex-edge-path of the boundary in two parts. 
 #! Then the method <K>JoinVertexEdgePaths</K> (<Ref Subsect="JoinVertexEdgePaths"/>) will be called on these 
 #! two vertex-edge-paths.
@@ -1437,7 +1437,7 @@ DeclareOperation( "AllToriOfSimplicialSphere", [IsSimplicialSurface] );
 #! is returned.
 #!
 #! Since there are six different ways how the two faces could be identified,
-#! this methods needs a flag of each complex, i.e. a list of a vertex, an edge
+#! this method needs a flag of each complex, i.e. a list of a vertex, an edge
 #! and a face that are all incident.
 #!
 #! For example consider the tetrahedron:
@@ -1487,7 +1487,7 @@ DeclareOperation( "ConnectedFaceSum", [IsPolygonalComplex, IsList, IsPolygonalCo
 #! >             [[1,2],[2,3],[1,3],[1,3],[3,4],[1,4],[4,5],[1,5],[3,5]],
 #! >             [[1,2,3],[1,2,4],[3,5,6],[6,7,8],[4,8,9]]);;
 #! @EndExampleSession
-#! Face 1 and 2 share two edges, that means, they form an ear of the given simplicial surface.
+#! Faces 1 and 2 share two edges, that means, they form an ear of the given simplicial surface.
 #! @BeginExampleSession
 #! gap> complexWithoutEars:=SnippOffEars(complex);
 #! simplicial surface (4 vertices, 6 edges, and 3 faces)
@@ -1565,7 +1565,7 @@ DeclareOperation("SplitAllVertices", [IsPolygonalComplex]);
 #! @Description
 #! Given a simplicial surface <A>surface</A>, a new surface is constructed
 #! by inserting a
-#! butterfly along a edge-path of length 2. The edge-path is given either
+#! butterfly along an edge-path of length 2. The edge-path is given either
 #! as a list of three vertices such that these three vertices determine two
 #! edges of <A>surface</A>, meeting in the middle vertex, or as a list
 #! of two adjacent edges, or as a vertex-edge path. The operation
@@ -1577,7 +1577,7 @@ DeclareOperation("SplitAllVertices", [IsPolygonalComplex]);
 #!
 #! The function returns a list, where the first entry is the enlarged surface
 #! <A>newSurface</A> which has two faces more than the input surface. The
-#! second entry is a vertex-edge path in <A>newSurface</A>, which consisting
+#! second entry is a vertex-edge path in <A>newSurface</A>, which consists
 #! of all edges corresponding to the input vertex-edge path. The optional
 #! third entry is the offset to be applied to the butterfly with vertices
 #! [1,2,3,4] to locate it in <A>newSurface</A>.
@@ -1598,7 +1598,7 @@ DeclareOperation("SplitAllVertices", [IsPolygonalComplex]);
 #! a butterfly along the path determined by the vertices <A> 1, 2, 6</A>. Note
 #! that the edge with label <A>6</A>, which is the edge with
 #! vertices <A>1, 2</A> is a boundary edge of <A>surface</A>, whereas 
-#! that the edge with label <A>2</A>, which is the edge with
+#! the edge with label <A>2</A>, which is the edge with
 #! vertices <A>2,6</A> is an inner edge of <A>surface</A>. The inserted
 #! butterfly of <A>discbig</A> is shown in red.
 #!  <Alt Only="HTML">
@@ -1625,7 +1625,7 @@ DeclareOperation( "ButterflyInsertion", [IsSimplicialSurface, IsVertexEdgePath] 
 #! by deleting a butterfly.
 #! The butterfly can be given by two neighboured faces or an inner edge.
 #! The operation removes the inner edge and the two incident faces forming
-#! the butterfly. surface Then the two vertices of the inner edge are joined
+#! the butterfly. Then the two vertices of the inner edge are joined
 #! as well as the incident edges.
 #!
 #! The function returns a list, where the first entry is the reduced surface
@@ -1901,7 +1901,7 @@ DeclareOperation( "InnerMultiTetrahedralSphere", [IsTwistedPolygonalComplex] );
 #! 
 #! Not only vertices and faces are assigned to numbers, but also the 
 #! tetrahedra. The numbering of the tetrahedra starts from 1 and the later
-#! get numbers 2,3,.... in the order they are attached to obtain the given
+#! ones get numbers 2,3,.... in the order they are attached to obtain the given
 #! multi tetrahedral sphere.
 #! By using the numbers of the tetrahedra and their faces as indices we can
 #! derive the desired symbol.  
@@ -2041,13 +2041,13 @@ DeclareOperation( "EdgeTurn", [IsSimplicialSurface, IsPosInt,IsPosInt] );
 
 #! Given two closed simplicial surfaces with euler-characteristic 2 a new surface
 #! can be constructed by computing the connected-face sum 
-#! (<Ref Subsect="ConnectedFaceSum"/>) of this surfaces.
+#! (<Ref Subsect="ConnectedFaceSum"/>) of these surfaces.
 #! This gives rise to a waist of length 3 in the resulting surface.
  
 #! Given a vertex-faithful simplicial sphere there exists a finite number of 
 #! simplicial spheres without waists of length 3, so that iteratively computing the 
 #! connected-face-sum of those surfaces gives rise to <K>surface</K>, up to 
-#! isomorphism. This surfaces which are unique up to isomorphism are called the 
+#! isomorphism. These surfaces which are unique up to isomorphism are called the 
 #! building blocks of the simplicial sphere <K>surface</K>. 
 #! Since building blocks only exist for vertex-faithful spheres the function returns
 #! <K>fail</K>, if <K>surface</K> does not satisfy this property. 
@@ -2060,7 +2060,7 @@ DeclareOperation( "EdgeTurn", [IsSimplicialSurface, IsPosInt,IsPosInt] );
 #! As another example consider the double tetrahedron.
 #! Applying the connected sum to two tetrahedra with any two faces 
 #! gives rise to the double tetrahedron. So the double tetrahedron
-#! has two building blocks, namely two tetrahedron.
+#! has two building blocks, namely two tetrahedra.
 #! @BeginExampleSession
 #! gap> vof:=[[1,2,4],[2,3,4],[1,3,4],[1,2,5],[1,3,5],[2,3,5]];;
 #! gap> doubleTetra:=SimplicialSurfaceByVerticesInFaces(vof);
@@ -2125,7 +2125,7 @@ DeclareAttribute( "BuildingBlocks", IsSimplicialSurface);
 #! gap> Read("CutMend.g");
 #! @EndLogSession
 #! While this is not necessary for the concrete methods in this section, this
-#! would be the method of choice for used-defined modifications.
+#! would be the method of choice for user-defined modifications.
 
 #! @BeginGroup CraterCut
 #! @Description
@@ -2220,7 +2220,7 @@ DeclareAttribute( "CraterCuttableEdges", IsPolygonalComplex );
 #! gap> openBag := SimplicialSurfaceByDownwardIncidence(
 #! > [[1,2],[1,3],[2,3],[2,3]], [[1,2,4],[1,2,3]]);;
 #! @EndExampleSession
-#! Applying a crater mend to the open bag yields to the Janus-head:
+#! Applying a crater mend to the open bag yields the Janus-head:
 #! @BeginExampleSession
 #! gap> CraterMendableEdgePairs(openBag);
 #! [ [ 3, 4 ] ]
@@ -2372,7 +2372,7 @@ DeclareAttribute( "RipCuttableEdges", IsPolygonalComplex );
 #! gap> butterfly:=SimplicialSurfaceByUmbrellaDescriptor([[1],[2],[1,2],[1,2]]);
 #! simplicial surface (4 vertices, 5 edges, and 2 faces)
 #! @EndExampleSession
-#! Applying a rip mend to the butterfly yields to the open bag:
+#! Applying a rip mend to the butterfly yields the open bag:
 #! @BeginExampleSession
 #! gap> openBag := SimplicialSurfaceByDownwardIncidence(
 #! > [[1,2],[1,3],[2,3],[2,3]], [[1,2,4],[1,2,3]]);;
@@ -2469,7 +2469,7 @@ DeclareAttribute( "RipMendableEdgePairs", IsPolygonalComplex );
 #! gap> butterfly:=SimplicialSurfaceByUmbrellaDescriptor([[1],[2],[1,2],[1,2]]);
 #! simplicial surface (4 vertices, 5 edges, and 2 faces)
 #! @EndExampleSession
-#! Applying a split cut to the butterfly yields to a disjoint union of two one-faces:
+#! Applying a split cut to the butterfly yields a disjoint union of two one-faces:
 #! @BeginExampleSession
 #! gap> SplitCuttableEdges(butterfly);
 #! [ 3 ]
@@ -2550,7 +2550,7 @@ DeclareAttribute( "SplitCuttableEdges", IsPolygonalComplex );
 #! gap> twoOneFaces:=DisjointUnion(oneFace,oneFace)[1];
 #! simplicial surface (6 vertices, 6 edges, and 2 faces)
 #! @EndExampleSession
-#! Applying a split mend to the disjoint union of two one-faces yields to the butterfly:
+#! Applying a split mend to the disjoint union of two one-faces yields the butterfly:
 #! @BeginExampleSession
 #! gap> butterfly:=SimplicialSurfaceByUmbrellaDescriptor([[1],[2],[1,2],[1,2]]);
 #! simplicial surface (4 vertices, 5 edges, and 2 faces)
