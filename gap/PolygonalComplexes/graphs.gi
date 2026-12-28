@@ -828,7 +828,8 @@ InstallMethod( DisplayAsAutomorphism,
     end
 );
 
-if IsPackageMarkedForLoading("NautyTracesInterface", ">=0") then
+##  These only need AutomorphismGroup and the restriction helpers, not nauty
+##  itself, so they are available whenever AutomorphismGroup is.
 
 InstallMethod( AutomorphismGroupOnVertices, "for a polygonal complex",
     [IsTwistedPolygonalComplex],
@@ -873,7 +874,7 @@ InstallMethod( AutomorphismGroupOnFaces, "for a polygonal complex",
     end
 );
 
-fi;
+
 
 
 InstallMethod( IsAutomorphismDefinedByVertices, "for a polygonal complex",
