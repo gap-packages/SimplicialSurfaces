@@ -346,6 +346,118 @@ InstallMethod( AutomorphismGroup, "for a twisted polygonal complex",
     end
 );
 
+##
+##  A polygonal complex is determined by its vertex-edge and edge-face
+##  incidences, so its automorphism group can be computed on the rank-coloured
+##  incidence graph (|V|+|E|+|F| nodes, three vertex colours) instead of the
+##  chamber adjacency graph (6*|F| nodes for a simplicial surface, with edge
+##  colours).  The incidence graph is several times smaller and vertex colours
+##  are cheaper than edge colours, which makes this substantially faster; the
+##  gap grows with the size of the complex.
+##
+##  The automorphisms found this way are transported back to the action on
+##  chambers, so the returned group is the same permutation group that the
+##  chamber-graph method returns.  Isolated vertices are excluded from the
+##  incidence graph: they carry no chamber and the chamber-graph method cannot
+##  see them either, so including them would give a larger group.
+##
+BindGlobal( "__SIMPLICIAL_IncidenceGraphForAutomorphisms",
+    function(complex)
+        local verts, edges, faces, nv, ne, nf, posV, posE, posF, i, adj, v, e, f;
+
+        verts := Filtered( VerticesAttributeOfComplex(complex),
+                           x -> EdgesOfVertex(complex, x) <> [] );
+        edges := Edges(complex);
+        faces := Faces(complex);
+        nv := Length(verts); ne := Length(edges); nf := Length(faces);
+
+        posV := []; for i in [1..nv] do posV[verts[i]] := i; od;
+        posE := []; for i in [1..ne] do posE[edges[i]] := nv+i; od;
+        posF := []; for i in [1..nf] do posF[faces[i]] := nv+ne+i; od;
+
+        adj := List([1..nv+ne+nf], x -> []);
+        for e in edges do
+            for v in VerticesOfEdge(complex, e) do
+                Add(adj[posV[v]], posE[e]);
+                Add(adj[posE[e]], posV[v]);
+            od;
+        od;
+        for f in faces do
+            for e in EdgesOfFace(complex, f) do
+                Add(adj[posE[e]], posF[f]);
+                Add(adj[posF[f]], posE[e]);
+            od;
+        od;
+
+        return rec( digraph := DigraphNC(adj),
+                    colours := Concatenation(
+                        ListWithIdenticalEntries(nv, 1),
+                        ListWithIdenticalEntries(ne, 2),
+                        ListWithIdenticalEntries(nf, 3) ),
+                    verts := verts, edges := edges, faces := faces,
+                    posV := posV, posE := posE, posF := posF );
+    end
+);
+
+InstallMethod( AutomorphismGroup, "for a polygonal complex",
+    [IsPolygonalComplex],
+    function(complex)
+        local data, autInc, chambers, vOfC, eOfC, fOfC, chamberOf, c, key,
+              gens, g, permList, img, mapV, mapE, mapF, k;
+
+        if NumberOfChambers(complex) = 0 then
+            return Group( () );
+        fi;
+
+        chambers := Chambers(complex);
+        vOfC := VerticesOfChambers(complex);
+        eOfC := EdgesOfChambers(complex);
+        fOfC := FacesOfChambers(complex);
+
+        # A chamber of a polygonal complex is the flag (vertex, edge, face),
+        # so the triple identifies it.  If that should ever fail, fall back to
+        # the chamber-graph method.
+        chamberOf := NewDictionary( [1,1,1], true );
+        for c in chambers do
+            key := [ vOfC[c], eOfC[c], fOfC[c] ];
+            if LookupDictionary(chamberOf, key) <> fail then
+                TryNextMethod();
+            fi;
+            AddDictionary(chamberOf, key, c);
+        od;
+
+        data := __SIMPLICIAL_IncidenceGraphForAutomorphisms(complex);
+        autInc := AutomorphismGroup( data.digraph, data.colours );
+
+        gens := [];
+        for g in GeneratorsOfGroup(autInc) do
+            mapV := []; mapE := []; mapF := [];
+            for k in [1..Length(data.verts)] do
+                mapV[data.verts[k]] := data.verts[ k^g ];
+            od;
+            for k in [1..Length(data.edges)] do
+                mapE[data.edges[k]] :=
+                    data.edges[ (Length(data.verts)+k)^g - Length(data.verts) ];
+            od;
+            for k in [1..Length(data.faces)] do
+                mapF[data.faces[k]] :=
+                    data.faces[ (Length(data.verts)+Length(data.edges)+k)^g
+                                - Length(data.verts) - Length(data.edges) ];
+            od;
+
+            permList := [1..Maximum(chambers)];
+            for c in chambers do
+                img := LookupDictionary( chamberOf,
+                           [ mapV[vOfC[c]], mapE[eOfC[c]], mapF[fOfC[c]] ] );
+                permList[c] := img;
+            od;
+            Add( gens, PermList(permList) );
+        od;
+
+        return Group( Concatenation( gens, [ () ] ) );
+    end
+);
+
 InstallOtherMethod( IsIsomorphic,
     "for two twisted polygonal complexes",
     [IsTwistedPolygonalComplex, IsTwistedPolygonalComplex],
@@ -427,10 +539,18 @@ if IsPackageMarkedForLoading("NautyTracesInterface", ">=0") then
         end
     );
 
+    ##  Exposed under a name of its own so that the test suite can compare the
+    ##  incidence-graph method against it (tst/automorphismGroup.tst).
+    BindGlobal( "__SIMPLICIAL_AutomorphismGroupFromChamberGraph",
+        function(complex)
+            return AutomorphismGroup( ChamberAdjacencyGraph(complex) );
+        end
+    );
+
     InstallMethod( AutomorphismGroup, "for a twisted polygonal complex", 
         [IsTwistedPolygonalComplex],
         function(complex)
-            return AutomorphismGroup( ChamberAdjacencyGraph(complex) );
+            return __SIMPLICIAL_AutomorphismGroupFromChamberGraph(complex);
         end
     );
 fi;
